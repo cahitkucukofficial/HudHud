@@ -371,6 +371,10 @@ footer .kap{padding-top:30px!important}
 .gor.ac .uclu .p:nth-child(3) .tel{transition-delay:0s}.gor.ac .uclu .p:nth-child(2) .tel,.gor.ac .uclu .p:nth-child(4) .tel{transition-delay:.14s}.gor.ac .uclu .p:nth-child(1) .tel,.gor.ac .uclu .p:nth-child(5) .tel{transition-delay:.28s}
 .uclu .p small{width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.gor2,.uclu .p .tel{opacity:1;translate:none}}
+.uclu .p:nth-child(1){width:min(78px,12vw);margin-right:-2.5vw}.uclu .p:nth-child(2){width:min(98px,15vw);margin-right:-2.5vw}.uclu .p:nth-child(3){width:min(138px,21vw)}.uclu .p:nth-child(4){width:min(98px,15vw);margin-left:-2.5vw}.uclu .p:nth-child(5){width:min(78px,12vw);margin-left:-2.5vw}
+.uclu .p:nth-child(6){width:min(66px,10.5vw);margin-left:-2.5vw;z-index:0;animation:yuz 7s ease-in-out infinite 1.5s}.uclu .p:nth-child(6) .tel{transform:rotate(14deg) translateY(52px)}.uclu .p:nth-child(6) small{transform:translate(-50%,52px)}
+.gor.ac .uclu .p:nth-child(6) .tel{transition-delay:.42s}
+
 
 .dfact .fr{display:block!important}.dfact .fr dt{font-size:13px;font-weight:600;color:var(--soluk)}.dfact .fr dd{text-align:left!important;font-size:14.5px;font-weight:600;margin-top:2px}
 .dfact .dfsub{margin:4px 0 0;padding:12px 0 8px;border-top:1px dashed var(--cizgi);font-size:13px;font-weight:600;color:var(--soluk)}
@@ -739,7 +743,7 @@ function ekle(kap,a,idx){var d=el('div','ek'),im=new Image();im.src=gorsel(a,idx
 /* hero üçlü */
 var uclu=$('#uclu'),hd=[],heroG=false;
 function heroKur(){hd.forEach(function(d){d.durdur()});hd=[];uclu.innerHTML='';
- [3,2,0,1,4].forEach(function(k){var a=A[k],p=el('div','p'),tl=el('div','tel');tl.style.setProperty('--oran',a.oran);
+ [3,2,0,1,4,5].forEach(function(k){var a=A[k],p=el('div','p'),tl=el('div','tel');tl.style.setProperty('--oran',a.oran);
   slaytlar(a).slice(0,3).forEach(function(s){var dv=el('div','ek'),im=new Image();im.src=s.u;im.alt=an(a,0);im.draggable=false;dv.appendChild(im);tl.appendChild(dv)});p.appendChild(tl);p.appendChild(el('small',null,an(a,0).replace(/\s+(Hudhud|CK)$/i,'')));
   p.onclick=function(){sec(k);$('#ozellikler').scrollIntoView({behavior:'smooth'})};uclu.appendChild(p);
   var d=degistirici(tl,3400+k*450);hd.push(d);if(heroG)setTimeout(d.baslat,k*700)})}
