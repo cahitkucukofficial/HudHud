@@ -371,9 +371,6 @@ footer .kap{padding-top:30px!important}
 .gor.ac .uclu .p:nth-child(3) .tel{transition-delay:0s}.gor.ac .uclu .p:nth-child(2) .tel,.gor.ac .uclu .p:nth-child(4) .tel{transition-delay:.14s}.gor.ac .uclu .p:nth-child(1) .tel,.gor.ac .uclu .p:nth-child(5) .tel{transition-delay:.28s}
 .uclu .p small{width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.gor2,.uclu .p .tel{opacity:1;translate:none}}
-.uclu .p:nth-child(1){width:min(78px,12vw);margin-right:-2.5vw}.uclu .p:nth-child(2){width:min(98px,15vw);margin-right:-2.5vw}.uclu .p:nth-child(3){width:min(138px,21vw)}.uclu .p:nth-child(4){width:min(98px,15vw);margin-left:-2.5vw}.uclu .p:nth-child(5){width:min(78px,12vw);margin-left:-2.5vw}
-.uclu .p:nth-child(6){width:min(66px,10.5vw);margin-left:-2.5vw;z-index:0;animation:yuz 7s ease-in-out infinite 1.5s}.uclu .p:nth-child(6) .tel{transform:rotate(14deg) translateY(52px)}.uclu .p:nth-child(6) small{transform:translate(-50%,52px)}
-.gor.ac .uclu .p:nth-child(6) .tel{transition-delay:.42s}
 
 
 .dfact .fr{display:block!important}.dfact .fr dt{font-size:13px;font-weight:600;color:var(--soluk)}.dfact .fr dd{text-align:left!important;font-size:14.5px;font-weight:600;margin-top:2px}
@@ -429,7 +426,7 @@ footer .kap{padding-top:30px!important}
 .paysatir button.pn{background:var(--marka);border-color:var(--marka);color:#fff}.paysatir button.pn:hover{color:#fff;filter:brightness(1.08)}
 .paysatir svg{width:22px;height:22px}
 .payok{flex:1 0 100%;text-align:center;color:var(--marka);font-weight:700;font-size:13px;min-height:18px}
-.fgrid a.yeniuyg{color:#007AFF}.fgrid a.yeniuyg:hover{color:#0062CC}.sh h2{font-size:var(--h1)!important;line-height:var(--h1l)!important;margin:0 0 16px} .sh h2 em{font-style:normal;color:var(--marka)}</style></head><body>
+.fgrid a.yeniuyg{color:#007AFF}.fgrid a.yeniuyg:hover{color:#0062CC}.sh h2{font-size:var(--h1)!important;line-height:var(--h1l)!important;margin:0 0 16px} .sh h2 em{font-style:normal;color:var(--marka)}@media(max-width:999px){.yukari{bottom:calc(84px + env(safe-area-inset-bottom))!important}.dock{left:8px!important;right:8px!important;width:auto!important;height:auto!important;padding:5px 3px!important;gap:0!important;border-radius:26px!important}.dock button{flex:1 1 0!important;width:auto!important;min-width:0!important;height:58px!important;padding:3px 1px!important;gap:3px!important}.dock button span{font-size:8.5px!important;line-height:1.1!important;-webkit-line-clamp:2!important;max-width:100%!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:auto!important;-webkit-hyphens:auto!important;letter-spacing:-.1px;text-align:center!important}}@media(max-width:380px){.dock button span{font-size:7.6px!important;letter-spacing:-.2px!important}}</style></head><body>
 <header><div class="kap ust"><a class="logo" href="#ana"><img src="/gorseller/ac86b8e06f.png" alt="Hudhud Apps" width="30" height="30">Hudhud Apps</a>
 <nav id="menu"><a href="#ana" data-s="ana" data-i="nav_ana">Accueil</a><a href="#uygulamalar" data-s="uygulamalar" data-i="nav_uyg">Applications</a><a href="#ozellikler" data-s="ozellikler" data-i="nav_oz">Fonctionnalités</a><a href="#ekranlar" data-s="ekranlar" data-i="nav_ek">Captures</a><a href="#destek" data-s="destek" data-i="nav_des">Assistance</a></nav>
 <div class="sag"><div class="dilkap"><button class="ikb dilb" id="dilb" aria-haspopup="true" aria-expanded="false" data-ia="a_dil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span id="dilkod">TR</span></button><div class="dilmenu" id="dilmenu" hidden></div></div>
@@ -743,7 +740,7 @@ function ekle(kap,a,idx){var d=el('div','ek'),im=new Image();im.src=gorsel(a,idx
 /* hero üçlü */
 var uclu=$('#uclu'),hd=[],heroG=false;
 function heroKur(){hd.forEach(function(d){d.durdur()});hd=[];uclu.innerHTML='';
- [3,2,0,1,4,5].forEach(function(k){var a=A[k],p=el('div','p'),tl=el('div','tel');tl.style.setProperty('--oran',a.oran);
+ [3,2,0,1,4].forEach(function(k){var a=A[k],p=el('div','p'),tl=el('div','tel');tl.style.setProperty('--oran',a.oran);
   slaytlar(a).slice(0,3).forEach(function(s){var dv=el('div','ek'),im=new Image();im.src=s.u;im.alt=an(a,0);im.draggable=false;dv.appendChild(im);tl.appendChild(dv)});p.appendChild(tl);p.appendChild(el('small',null,an(a,0).replace(/\s+(Hudhud|CK)$/i,'')));
   p.onclick=function(){sec(k);$('#ozellikler').scrollIntoView({behavior:'smooth'})};uclu.appendChild(p);
   var d=degistirici(tl,3400+k*450);hd.push(d);if(heroG)setTimeout(d.baslat,k*700)})}
