@@ -85,6 +85,7 @@ img.sz{box-shadow:none!important;background:none!important;border-radius:0!impor
 .d-yakinda{background:#F2A60C!important;color:#3d2a00!important}
 .d-ucretsiz{background:#007AFF!important;color:#fff!important}
 .uk p{margin:0 0 14px;color:var(--soluk);font-size:14.25px}
+.ukweb{position:absolute;top:18px;right:18px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#2F6BFF;border:1px solid #2F6BFF;color:#fff;text-decoration:none;padding:7px 15px;border-radius:999px;font-size:14px;line-height:1.3;font-family:inherit;white-space:nowrap}.ukweb.ico{padding:8px}.ukweb.ico span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ukweb:hover{background:#1F55E0;border-color:#1F55E0}
 .uk .git{color:var(--r);font-weight:700}
 /* anahtar */
 .anahtar{display:flex;gap:6px;background:var(--kart);border:1px solid var(--cizgi);border-radius:999px;padding:5px;width:max-content;max-width:100%;margin:0 auto 34px;overflow-x:auto;scrollbar-width:none}
@@ -690,8 +691,11 @@ function heroKur(){hd.forEach(function(d){d.durdur()});hd=[];uclu.innerHTML='';
 gorunur(uclu,function(v){heroG=v;hd.forEach(function(d,k){v?setTimeout(d.baslat,k*700):d.durdur()})});
 /* kartlar + bant simgeleri */
 function kartKur(){var kk=$('#kartlar');kk.innerHTML='';
- A.forEach(function(a,k){var c=el('button','uk','<div class="st"><img class="'+(a.sz?'sz':'')+'" src="'+a.icon+'" alt="'+a.ad+'"><div><h3>'+an(a,1)+'</h3><span class="durum d-'+a.durK+'">'+t(a.durK)+'</span></div></div><p>'+t(a.kisaK)+'</p><span class="git">'+t('incele')+'</span>');c.style.setProperty('--r',a.renk);
-  c.onclick=function(){sec(k);$('#ozellikler').scrollIntoView({behavior:'smooth'})};kk.appendChild(c)})}
+ A.forEach(function(a,k){var c=el('div','uk','<div class="st"><img class="'+(a.sz?'sz':'')+'" src="'+a.icon+'" alt="'+a.ad+'"><div><h3>'+an(a,1)+'</h3><span class="durum d-'+a.durK+'">'+t(a.durK)+'</span></div></div><p>'+t(a.kisaK)+'</p><span class="git">'+t('incele')+'</span>');c.style.setProperty('--r',a.renk);c.tabIndex=0;c.setAttribute('role','button');
+  if(a.web){var w=el('a','ukweb','<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>'+t('web_btn')+'</span>');w.setAttribute('aria-label',t('web_btn'));w.href=a.web;w.target='_blank';w.rel='noopener';w.onclick=function(e){e.stopPropagation()};w.onkeydown=function(e){e.stopPropagation()};c.appendChild(w)}
+  c.onclick=function(){sec(k);$('#ozellikler').scrollIntoView({behavior:'smooth'})};c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}};kk.appendChild(c)});ukSig()}
+function ukSig(){$$('.ukweb').forEach(function(w){w.classList.remove('ico');var h=w.parentNode.querySelector('h3');if(h&&w.getBoundingClientRect().left<h.getBoundingClientRect().right+10)w.classList.add('ico')})}
+addEventListener('resize',ukSig);addEventListener('load',ukSig)
 A.forEach(function(a){{var yk=$('#ikonlar'),im=el('img',null);im.src=a.id==='dilbaz'?'/gorseller/dilbaz-ikon-turuncu.png':a.icon;im.alt=a.ad;if(a.sz)im.className='sz';if(a.url&&a.durK==='yayinda'){var l=el('a','ikl');l.href=a.url;l.target='_blank';l.rel='noopener';l.title=a.ad;l.setAttribute('aria-label',a.ad+' — App Store');l.appendChild(im);yk.appendChild(l)}else yk.appendChild(im)}});
 var anahtarlar=$$('[data-anahtar]');
 anahtarlar.forEach(function(w){A.forEach(function(a,k){var b=el('button',null,'<img class="'+(a.sz?'sz':'')+'" src="'+a.icon+'" alt="'+a.ad+'">'+an(a,0));b.onclick=function(){sec(k)};w.appendChild(b)})});
