@@ -541,9 +541,12 @@ async function remSync(){
    await LN.schedule({notifications:[{id:1,title:'Dilbaz 🐦',body:'Bugün küçük bir ders yapalım mı?',schedule:{on:{hour:h,minute:m},allowWhileIdle:true}}]})}
  }catch(e){}
 }
+let remErr='';
 async function remPerm(){
- const LN=NP('LocalNotifications');if(!LN)return false;
- try{let p=await LN.checkPermissions();if(p.display==='prompt'||p.display==='prompt-with-rationale')p=await LN.requestPermissions();return p.display==='granted'}catch(e){return false}
+ remErr='';const LN=NP('LocalNotifications');if(!LN){remErr='Bildirim eklentisi bu sürümde yok. Uygulamayı güncelle.';return false}
+ try{let p=await LN.checkPermissions();if(p.display==='prompt'||p.display==='prompt-with-rationale')p=await LN.requestPermissions();
+  if(p.display!=='granted')remErr='Bildirim kapalı. iPhone Ayarlar > Dilbaz > Bildirimler bölümünden "Bildirimlere İzin Ver"i aç.';
+  return p.display==='granted'}catch(e){remErr='Bildirim hatası: '+(e&&e.message||e);return false}
 }
 let AC=null;
 function beep(seq){
@@ -1095,12 +1098,12 @@ document.addEventListener('click',e=>{
  if(d.say){speak(d.say);return}
  if(d.act==='remtoggle'){(async()=>{
   S.rem=S.rem||{on:false,t:'19:00',last:''};
-  if(NATIVE){if(S.rem.on)S.rem.on=false;else{S.rem.on=await remPerm();if(!S.rem.on)alert('Bildirim izni verilmedi.')}save();await remSync();render();return}
+  if(NATIVE){if(S.rem.on)S.rem.on=false;else{S.rem.on=await remPerm();if(!S.rem.on)alert(remErr||'Bildirim izni verilmedi.')}save();await remSync();render();return}
   if(S.rem.on){S.rem.on=false}
   else{let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();S.rem.on=p==='granted';if(!S.rem.on)alert('Bildirim izni verilmedi.');else{S.rem.last='';remShow('Dilbaz 🐦','Hatırlatma açıldı: her gün '+S.rem.t+' sonrası.')}}
   save();render()})();return}
  if(d.act==='remtest'){(async()=>{
-  if(NATIVE){const LN=NP('LocalNotifications');if(LN&&await remPerm()){try{await LN.schedule({notifications:[{id:2,title:'Dilbaz 🐦',body:'Deneme bildirimi: çalışıyor!',schedule:{at:new Date(Date.now()+2000)}}]});toast('2 saniye sonra gelecek')}catch(e){}}else alert('Bildirim izni verilmedi.');return}let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();if(p==='granted')remShow('Dilbaz 🐦','Deneme bildirimi: çalışıyor!');else alert('Bildirim izni verilmedi.');render()})();return}
+  if(NATIVE){const LN=NP('LocalNotifications');if(LN&&await remPerm()){try{await LN.schedule({notifications:[{id:2,title:'Dilbaz 🐦',body:'Deneme bildirimi: çalışıyor!',schedule:{at:new Date(Date.now()+2000)}}]});toast('2 saniye sonra gelecek — uygulamadan çıkıp ana ekrana dön')}catch(e){alert('Bildirim hatası: '+(e&&e.message||e))}}else alert(remErr||'Bildirim izni verilmedi.');return}let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();if(p==='granted')remShow('Dilbaz 🐦','Deneme bildirimi: çalışıyor!');else alert('Bildirim izni verilmedi.');render()})();return}
  if(d.act==='saveprof'){const g=i=>{const e=document.getElementById(i);return e?e.value.trim():null};
   const n=g('pn'),c=g('pc'),b=g('pb');if(n!==null)S.name=n;if(c!==null)S.city=c;if(b!==null)S.bio=b;save();
   const bt=document.getElementById('psave');if(bt){bt.textContent='Kaydedildi ✓';setTimeout(()=>{const x=document.getElementById('psave');if(x)x.textContent='Kaydet'},1600)}return}
