@@ -625,6 +625,17 @@ function aboutPanel(){
  <div style="text-align:center;color:var(--mute);font-size:12px;line-height:1.6"><div style="font-weight:900;color:var(--ink);font-size:14px">Hudhud Apps</div>Telif hakkı CK © 2026 Tüm hakları saklıdır.<br>Hudhud Apps. Ahmet Rauf Küçük</div></div>`;
  $('#lesson').classList.add('on');
 }
+const LEVELS=[
+ {n:'Seviye 1 · Başlangıç',c:'Pre A1',e:'🌱',a:0,b:2,d:'İngilizceye ilk adım: selamlaşma, yiyecek, hayvanlar, renkler ve aile gibi en temel kelimeleri öğrenirsin. Kısa, tek cümlelik ifadeleri anlar ve kurarsın. Hiç İngilizce bilmeyenler için.',g:'Kendini tanıtabilir, basit şeyleri adlandırabilirsin.'},
+ {n:'Seviye 2 · Temel',c:'A1',e:'🌿',a:2,b:8,d:'Günlük hayat: sayılar, günler, şehir, fiiller, zamanlar ve kalıplar. 3. ve 4. sınıf müfredatındaki konuları kapsar (evim, okul, meslekler, hava, ulaşım).',g:'Basit sorulara cevap verir, günlük ihtiyaçlarını söyleyebilirsin.'},
+ {n:'Seviye 3 · Gelişen',c:'A1+',e:'🌳',a:8,b:12,d:'5. ve 6. sınıf konuları: okul ve mahalle hayatı, dünya ve doğa, meslekler, bayramlar, kitaplar. Cümleler uzar, kelime dağarcığın belirgin şekilde büyür.',g:'Kısa metinleri okur, günlük rutinini ve çevreni anlatırsın.'},
+ {n:'Seviye 4 · Orta',c:'A2',e:'🚀',a:12,b:14,d:'A2 hedefi: karakter, sağlık, alışveriş, yemek pişirme, spor, tatil, aylar, fiiller, soru kelimeleri, iş ve dijital dünya. Daha geniş bir kelime hazinesiyle sohbet etmeye hazırlanırsın.',g:'Tanıdık konularda sohbet edebilir, kısa mesajlar yazabilirsin.'}
+];
+function lvStat(v){const us=UNITS.slice(v.a,v.b),ls=us.flatMap(u=>u.ls),dn=ls.filter(l=>S.done.includes(l.id)).length,ws=new Set(ls.flatMap(l=>l.words.map(w=>w[0]))).size;return{ls:ls.length,dn,ws}}
+function levelPanel(){
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="sclose" aria-label="Kapat">✕</button><b style="flex:1">Seviyeler</b></div><div class="lb">${LEVELS.map(v=>{const t=lvStat(v),pc=Math.round(t.dn/t.ls*100);return `<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:30px">${v.e}</span><div style="flex:1"><b>${v.n}</b><br><small style="color:var(--mute)">${v.c} · ${t.ws} kelime · ${t.ls} ünite</small></div><span class="dp" style="background:var(--line);color:var(--ink)">%${pc}</span></div><div class="bar" style="height:8px;margin:10px 0"><i style="width:${pc}%"></i></div><div style="font-size:14px;line-height:1.45">${v.d}</div><div style="font-size:13px;color:var(--mute);margin-top:6px">🎯 ${v.g}</div></div>`}).join('')}</div>`;
+ $('#lesson').classList.add('on');
+}
 function storyList(){
  $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="sclose" aria-label="Kapat">✕</button><b style="flex:1">Hikâyeler</b></div><div class="lb">${STORIES.map(x=>`<button class="opt" data-act="sopen" data-story="${x.id}"><span style="font-size:26px">${x.e}</span><span style="flex:1">${x.t}</span>${(S.stories||{})[x.id]?'<span>✅</span>':''}</button>`).join('')}</div>`;
  $('#lesson').classList.add('on');
@@ -756,7 +767,9 @@ function renderView(){
   let idx=0,h=`<div class="pad" style="padding-bottom:0"><div class="card mas" style="color:var(--brand)">${bird(52,'happy',4)}<div style="color:var(--ink);font-size:16px;flex:1">${S.today?'Bugünkü dersi bitirdin, serin devam ediyor!':'Merhaba'+(S.name?' '+esc(S.name):'')+'! Serini korumak için bugün bir ders yap.'}<div class="bar" style="height:10px;margin-top:8px"><i style="width:${Math.min(100,S.todayXp/S.goal*100)}%"></i></div><small style="color:var(--mute);font-size:12px">Günlük hedef ${S.todayXp}/${S.goal} XP</small><div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;flex-wrap:wrap"><span style="white-space:nowrap">❄️ ${S.freezes||0} seri dondurucu</span><button class="fchip" style="white-space:nowrap" data-act="buyfreeze">Al · 50 XP</button></div></div></div>
   <div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Günlük kelime hedefi</b><span style="color:var(--mute)">${S.wToday}/${S.wGoal}</span></div><div class="bar" style="height:10px;margin:8px 0 12px"><i style="width:${Math.min(100,S.wToday/S.wGoal*100)}%"></i></div><div class="grid2" style="margin-top:0"><button class="btn" style="padding:10px;font-size:14px" data-act="cards">Kelime kartları</button><button class="btn ghost" style="padding:10px;font-size:14px" data-act="sents">Cümle pratiği</button></div><small style="color:var(--mute);font-size:12px;display:block;margin-top:8px">${S.learned.length} kelime öğrendin</small></div>
   <button class="card" data-lesson="practice" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🔁</span><span><b>Kelime tekrarı</b><br><small style="color:var(--mute);font-size:13px">${dueWords().length?dueWords().length+' kelime tekrar zamanı':S.weak.length?S.weak.length+' zayıf kelime':'Öğrendiklerini pekiştir'}</small></span></button>${questCard()}${storyCard()}</div>`;
-  UNITS.forEach(u=>{
+  h+=`<button class="opt" data-act="levels" style="margin:10px 16px 0;width:calc(100% - 32px)"><span style="font-size:26px">🎓</span><span style="flex:1">Seviyeler<br><small style="color:var(--mute);font-size:12px">Pre A1 → A2 · her seviyenin açıklaması</small></span></button>`;
+  UNITS.forEach((u,ui)=>{
+   const lv=LEVELS.find(v=>v.a===ui);if(lv){const t=lvStat(lv);h+=`<div style="margin:22px 16px -10px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:var(--card,transparent)"><b>${lv.e} ${lv.n} <span style="color:var(--mute);font-weight:700">· ${lv.c}</span></b><div style="font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4">${lv.d}</div><div style="font-size:12px;color:var(--mute);margin-top:4px">${t.ws} kelime · ${t.dn}/${t.ls} ünite</div></div>`}
    const dn=u.ls.filter(l=>S.done.includes(l.id)).length;
    h+=`<div class="dh"><div><small>${u.t}</small><b>${u.n}</b></div><span class="dp">${dn}/${u.ls.length}</span></div><div class="dbar"><i style="width:${Math.round(dn/u.ls.length*100)}%"></i></div><div class="dg">`;
    u.ls.forEach((l,k)=>{
@@ -1119,6 +1132,7 @@ document.addEventListener('click',e=>{
  if(d.act==='ptopt'){if(PT){PT.sel=+d.k;ptShow()}return}
  if(d.act==='ptnext'){if(PT&&PT.sel!==null)ptNext();return}
  if(d.act==='about'){aboutPanel();return}
+ if(d.act==='levels'){levelPanel();return}
  if(d.act==='stories'){storyList();return}
  if(d.act==='sclose'){hideLesson();render();return}
  if(d.act==='sopen'){storyRead(d.story);return}
