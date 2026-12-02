@@ -132,8 +132,8 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .lbl{text-align:center}.crs{font-size:12px;letter-spacing:2px}
 .lvl{font-size:12px;font-weight:900;color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 8px;border-radius:10px;white-space:nowrap}
-.fchip{padding:6px 12px;border:2px solid var(--line);border-radius:20px;font-size:13px;background:var(--card)}
-.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.fchips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}.fchip{padding:12px 4px 11px;border:2px solid var(--line);border-radius:14px;font-size:14px;font-weight:800;background:var(--card);color:var(--brand);box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;transition:transform .08s,box-shadow .08s}.fchip span{font-size:18px}.fchip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 0 var(--brand-d)}
 .mf{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .mas{display:flex;align-items:center;gap:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -817,7 +817,7 @@ function renderView(){
   v.innerHTML=h;
  }else if(S.tab==='book'){
   const bk=new Set(WP.filter(isKnown).map(w=>w.en)).size,bt=new Set(WP.map(w=>w.en)).size;
-  v.innerHTML=`<div class="pad"><h2>Kelime defteri</h2><div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${bt} kelimeden ${bk}'ini öğrendin</b><span style="color:var(--mute)">%${Math.round(bk/bt*100)}</span></div><div class="bar" style="height:10px;margin-top:8px"><i style="width:${bk/bt*100}%"></i></div></div><input id="bs" class="ti" placeholder="Ara (İngilizce ya da Türkçe)" value="${esc(BQ)}" aria-label="Kelime ara"><select id="bu" class="ti" aria-label="Ünite" style="margin-top:10px;padding:10px;font-size:15px"><option value="">Tüm üniteler</option>${ORDER.map(id=>{const u=ALL.find(x=>x.id===id);return `<option value="${id}"${BU===id?' selected':''}>${esc(u.icon||'')} ${esc(u.title)}</option>`}).join('')}</select><div style="display:flex;gap:8px;margin:12px 0">${[['all','Tümü'],['weak','Zayıf'],['due','Tekrar zamanı']].map(([k,l])=>`<button class="fchip ${BF===k?'on':''}" data-bf="${k}">${l}</button>`).join('')}</div><div class="card" id="bl"></div></div>`;
+  v.innerHTML=`<div class="pad"><h2>Kelime defteri</h2><div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${bt} kelimeden ${bk}'ini öğrendin</b><span style="color:var(--mute)">%${Math.round(bk/bt*100)}</span></div><div class="bar" style="height:10px;margin-top:8px"><i style="width:${bk/bt*100}%"></i></div></div><input id="bs" class="ti" placeholder="Ara (İngilizce ya da Türkçe)" value="${esc(BQ)}" aria-label="Kelime ara"><select id="bu" class="ti" aria-label="Ünite" style="margin-top:10px;padding:10px;font-size:15px"><option value="">Tüm üniteler</option>${ORDER.map(id=>{const u=ALL.find(x=>x.id===id);return `<option value="${id}"${BU===id?' selected':''}>${esc(u.icon||'')} ${esc(u.title)}</option>`}).join('')}</select><div class="fchips">${[['all','📚','Tümü'],['weak','⚠️','Zayıf'],['due','⏰','Tekrar']].map(([k,i,l])=>`<button class="fchip ${BF===k?'on':''}" data-bf="${k}"><span>${i}</span>${l}</button>`).join('')}</div><div class="card" id="bl"></div></div>`;
   paintBook();
  }else if(S.tab==='rank'){
   const others=[['Elif',1480],['Mert',1210],['Zeynep',960],['Can',640],['Defne',410],['Burak',230]];
