@@ -151,8 +151,6 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 .dc.cur{border-color:var(--brand);grid-column:span 2;flex-direction:row;align-items:center;flex-wrap:wrap}
 .dc.cur .dt{flex:1}.dgo{background:var(--brand);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:900;box-shadow:0 3px 0 var(--brand-d)}
 .dc.lock{opacity:.6;filter:grayscale(1)}
-.dc.chest{border-style:dashed;justify-content:center}.dc.chest.rdy{border-style:solid;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}.dc.chest.won{opacity:.75}.dc.chest.wide{grid-column:span 2;flex-direction:row;align-items:center}.dc.chest.wide .dt{flex:1}
-
 
 .bh .bb{transform-origin:16px 30px}
 .bh1 .bpu{animation:bh1p 4s ease-in-out infinite}.bh1 .bb{animation:bh1t 4s ease-in-out infinite}
@@ -808,8 +806,6 @@ function renderView(){
      <span class="di">${done?'⭐':open?l.icon:'🔒'}</span><span class="dt">${l.title}</span>
      <span class="dk">${open?[1,2,3].map(q=>`<i style="${cr>=q?'':'opacity:.25;filter:grayscale(1)'}">👑</i>`).join(''):'Kilitli'}</span>${cur?'<span class="dgo">BAŞLA ▸</span>':''}</button>`;
    });
-   {S.chest=S.chest||{};const ok=dn===u.ls.length,got=!!S.chest[u.id0||u.ls[0].id],odd=u.ls.length%2===1;
-    h+=`<button class="dc chest ${ok&&!got?'rdy':''} ${got?'won':''} ${odd?'':'wide'}" data-chest="${u.ls[0].id}" aria-label="Bölüm ödülü"><span class="di">${got?'✅':ok?'🎁':'🧰'}</span><span class="dt">Bölüm ödülü</span><span class="dk">${got?'Alındı · +5 💎':ok?'Aç: +5 💎 +20 XP':'Bölümü bitirince aç'}</span>${ok&&!got?'<span class="dgo">AÇ ▸</span>':''}</button>`}
    h+='</div>';
   });
   v.innerHTML=h;
@@ -1151,7 +1147,6 @@ document.addEventListener('click',e=>{
  if(d.tab){if(S.tab===d.tab){const v0=$('#view');v0.scrollTo({top:0,behavior:'smooth'});return}const vv=$('#view');SCR[S.tab]=vv.scrollTop;S.tab=d.tab;render();vv.scrollTop=SCR[d.tab]||0;return}
  if(d.mode!==undefined){S.mode=d.mode;save();applyAccent();render();return}
  if(d.accent!==undefined){S.accent=+d.accent;save();applyAccent();render();return}
- if(d.chest){const u=UNITS.find(x=>x.ls[0].id===d.chest);S.chest=S.chest||{};if(!u)return;if(S.chest[d.chest]){toast('Ödül zaten alındı');return}if(!u.ls.every(l=>S.done.includes(l.id))){toast('Önce bölümün tüm derslerini bitir');return}S.chest[d.chest]=1;S.gems=(S.gems||0)+5;S.xp+=20;S.todayXp+=20;save();sfx('win');toast('🎁 +5 💎 ve +20 XP kazandın!');render();return}
  if(d.lesson){openLesson(d.lesson);return}
  if(d.act==='reset'){S={xp:120,streak:4,hearts:5,done:['l1'],today:false,tab:'me',accent:0,goal:20,day:'',todayXp:0,weak:[],learned:[],wToday:0,wGoal:5,free:false,box:{},name:'',city:'',bio:'',rem:{on:false,t:'19:00',last:''},photo:'',crowns:{},freezes:0,lastActive:'',note:'',log:{},skip:0,stories:{},gems:0,qd:{d:'',cl:[]},mon:{m:'',l:0,c:0}};save();applyAccent();render();return}
  if(d.act==='close'){closeLesson();return}
