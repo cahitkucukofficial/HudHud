@@ -220,13 +220,17 @@ function bird(z=30,m='ok',a=0){return `<svg class="bh${a?' bh'+a:''}" width="${z
 const ACC=[['Mavi','#2F6BFF','#1E4FD1'],['Mor','#7C4DFF','#5A32CC'],['Turuncu','#F2711C','#C45610'],['Pembe','#E0457B','#B02F5C'],['Turkuaz','#0E9AA7','#0A7782']];
 function applyAccent(){const a=ACC[S.accent]||ACC[0],r=document.documentElement.style;const md=S.mode||'auto',de=document.documentElement;if(md==='auto')de.removeAttribute('data-theme');else de.setAttribute('data-theme',md);try{const mm=document.querySelector('meta[name=theme-color]');if(mm)mm.content=a[1]}catch(e){}r.setProperty('--brand',a[1]);r.setProperty('--brand-d',a[2])}
 let _su=null,_sv=null,_st=0;
-function pickVoice(){try{const v=speechSynthesis.getVoices();_sv=v.find(x=>x.lang==='en-US'&&/Google|Samantha|Aria|Jenny|Zira|Natural/i.test(x.name))||v.find(x=>x.lang==='en-US')||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+const VF=/Aria|Jenny|Michelle|Ana|Sonia|Libby|Zira|Samantha|Ava|Allison|Susan|Karen|Moira|Tessa|Serena|Kate|Female|Google US English|Hazel|Emma|Joanna|Salli|Kendra|Kimberly|Ivy/i,VM=/Guy|Ryan|Davis|Christopher|Eric|Roger|Steffan|Brian|Daniel|Alex|Fred|Aaron|Arthur|Oliver|Thomas|Male|David|Mark|George|Matthew|Joey|Justin|Tom/i;
+function pickVoice(){try{
+ const all=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)),g=S.voice==='m'?'m':'f',want=g==='m'?VM:VF,other=g==='m'?VF:VM;
+ const sc=v=>(want.test(v.name)?20:0)-(other.test(v.name)&&!want.test(v.name)?30:0)+(/Natural|Neural|Online/i.test(v.name)?12:0)+(/Google/i.test(v.name)?4:0)+(v.lang==='en-US'?6:v.lang==='en-GB'?4:0)+(v.localService?1:0);
+ _sv=all.sort((x,y)=>sc(y)-sc(x))[0]||null;_sv&&(_sv._ok=want.test(_sv.name)&&!(other.test(_sv.name)&&!want.test(_sv.name)))}catch(e){}}
 try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
 function speak(t){try{
- const ss=speechSynthesis;if(!_sv)pickVoice();
+ const ss=speechSynthesis;pickVoice();
  if(ss.speaking||ss.pending)ss.cancel();
  clearTimeout(_st);
- _st=setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;if(_sv)u.voice=_sv;_su=u;if(ss.paused)ss.resume();ss.speak(u)}catch(e){}},90);
+ _st=setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=(_sv&&_sv.lang)||'en-US';u.rate=.88;if(_sv){u.voice=_sv;if(!_sv._ok)u.pitch=S.voice==='m'?.75:1.15}_su=u;if(ss.paused)ss.resume();ss.speak(u)}catch(e){}},90);
 }catch(e){}}
 const ICON={
  learn:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 9l10 6 8-4.8V17h2V9z"/><path d="M6 13.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5l-6 3.6z"/></svg>',
@@ -808,6 +812,7 @@ function renderView(){
   <div class="tile"><small>Biten ders</small><b>${S.done.length}/${ALL.length}</b></div><div class="tile"><small>Kalp</small><b>${S.hearts}/5</b></div><div class="tile"><small>Taç</small><b>${crownsTotal()}/${ALL.length*3}</b></div><div class="tile"><small>Öğrenilen kelime</small><b>${S.learned.length}</b></div></div>
   <h2 style="margin-top:18px;font-size:18px">Son 7 gün</h2><div class="card">${weekCard()}</div>
   <h2 style="margin-top:18px;font-size:18px">Rozetler</h2><div class="grid3">${badges().map(b=>`<div class="tile bdg ${b.ok?'':'off'}"><span>${b.icon}</span><small>${b.name}</small></div>`).join('')}</div>
+  <h2 style="margin-top:18px;font-size:18px">Seslendirme</h2><div class="card"><div style="display:flex;gap:10px"><button class="btn ${S.voice==='m'?'ghost':''}" style="padding:10px" data-voice="f">👩 Kadın</button><button class="btn ${S.voice==='m'?'':'ghost'}" style="padding:10px" data-voice="m">👨 Erkek</button></div><button class="btn ghost" style="padding:10px;margin-top:10px;width:100%" data-say="Hello! Nice to meet you. How are you today?">🔊 Sesi dene</button></div>
   <h2 style="margin-top:18px;font-size:18px">Günlük hedef</h2><div class="card" style="display:flex;gap:10px">${[10,20,30].map(g=>`<button class="btn ${S.goal===g?'':'ghost'}" style="padding:10px" data-goal="${g}">${g} XP</button>`).join('')}</div>
   <h2 style="margin-top:18px;font-size:18px">Mağaza</h2>${shopCard()}
   <button class="btn ghost" data-act="ptest" style="margin-top:10px">🎯 Seviye belirleme sınavı</button>
@@ -1122,6 +1127,7 @@ document.addEventListener('click',e=>{
  if(d.act==='gfreeze'){if((S.freezes||0)>=2)toast('En fazla 2 dondurucu taşıyabilirsin');else if((S.gems||0)<20)toast('20 💎 gerekli');else{S.gems-=20;S.freezes=(S.freezes||0)+1;save();toast('Seri dondurucu alındı ❄️');render()}return}
  if(d.act==='gheart2'){if((S.gems||0)>=10){S.gems-=10;S.hearts=5;save();closeLesson()}return}
  if(d.act==='buyfreeze'){if((S.freezes||0)>=2)toast('En fazla 2 dondurucu taşıyabilirsin');else if(S.xp<50)toast('50 XP gerekli');else{S.xp-=50;S.freezes=(S.freezes||0)+1;save();toast('Seri dondurucu alındı ❄️');render()}return}
+ if(d.voice){S.voice=d.voice;save();pickVoice();render();speak('Hello! Nice to meet you.');return}
  if(d.goal){S.goal=+d.goal;save();render();return}
  if(d.tab){if(S.tab===d.tab){const v0=$('#view');v0.scrollTo({top:0,behavior:'smooth'});return}const vv=$('#view');SCR[S.tab]=vv.scrollTop;S.tab=d.tab;render();vv.scrollTop=SCR[d.tab]||0;return}
  if(d.mode!==undefined){S.mode=d.mode;save();applyAccent();render();return}
