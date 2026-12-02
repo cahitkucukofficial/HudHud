@@ -806,6 +806,8 @@ function renderView(){
      <span class="di">${done?'⭐':open?l.icon:'🔒'}</span><span class="dt">${l.title}</span>
      <span class="dk">${open?[1,2,3].map(q=>`<i style="${cr>=q?'':'opacity:.25;filter:grayscale(1)'}">👑</i>`).join(''):'Kilitli'}</span>${cur?'<span class="dgo">BAŞLA ▸</span>':''}</button>`;
    });
+   const ncur=u.ls.filter((l,k)=>unlocked(idx-u.ls.length+k)&&!S.done.includes(l.id)).length,half=u.ls.length-ncur,fill=half%2===1;
+   h+=`<button class="dc" data-sprac="${u.ls[0].id}" style="border-style:dashed;${fill?'justify-content:center':'grid-column:span 2;flex-direction:row;align-items:center'}" aria-label="Bölüm tekrarı"><span class="di">🔁</span><span class="dt" style="flex:1">Bölüm tekrarı<small style="display:block;font-weight:700;font-size:12px;color:var(--mute);margin-top:2px">${dn?'Bu bölümün kelimelerini pekiştir':'Önce bir ders bitir'}</small></span></button>`;
    h+='</div>';
   });
   v.innerHTML=h;
@@ -867,8 +869,10 @@ function makeQs(l,lv=2){
  return lv===1?L1:lv===3?L3:L2;
 }
 function dueWords(){const t=day(0);return WP.filter(w=>S.learned.includes(w.en)&&((S.box[w.en]||{d:t}).d<=t))}
+let PS=null;
 function practiceLesson(){
- const pool=ALL.filter(x=>S.done.includes(x.id)),src=pool.length?pool:[ALL[0]];
+ const su=PS&&UNITS.find(u=>u.ls[0].id===PS);PS=null;
+ const pool=su?su.ls.filter(x=>S.done.includes(x.id)):ALL.filter(x=>S.done.includes(x.id)),src=pool.length?pool:[ALL[0]];
  const all=src.flatMap(x=>x.words),t3=w=>[w.en,w.tr,w.e];
  const first=shuf(dueWords()).map(t3).concat(WP.filter(w=>S.weak.includes(w.en)).map(t3));
  const seen=new Set(),words=[];
@@ -1147,6 +1151,7 @@ document.addEventListener('click',e=>{
  if(d.tab){if(S.tab===d.tab){const v0=$('#view');v0.scrollTo({top:0,behavior:'smooth'});return}const vv=$('#view');SCR[S.tab]=vv.scrollTop;S.tab=d.tab;render();vv.scrollTop=SCR[d.tab]||0;return}
  if(d.mode!==undefined){S.mode=d.mode;save();applyAccent();render();return}
  if(d.accent!==undefined){S.accent=+d.accent;save();applyAccent();render();return}
+ if(d.sprac){const u=UNITS.find(x=>x.ls[0].id===d.sprac);if(!u||!u.ls.some(l=>S.done.includes(l.id))){toast('Önce bu bölümden bir ders bitir');return}PS=d.sprac;openLesson('practice');return}
  if(d.lesson){openLesson(d.lesson);return}
  if(d.act==='reset'){S={xp:120,streak:4,hearts:5,done:['l1'],today:false,tab:'me',accent:0,goal:20,day:'',todayXp:0,weak:[],learned:[],wToday:0,wGoal:5,free:false,box:{},name:'',city:'',bio:'',rem:{on:false,t:'19:00',last:''},photo:'',crowns:{},freezes:0,lastActive:'',note:'',log:{},skip:0,stories:{},gems:0,qd:{d:'',cl:[]},mon:{m:'',l:0,c:0}};save();applyAccent();render();return}
  if(d.act==='close'){closeLesson();return}
