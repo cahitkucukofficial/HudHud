@@ -1048,7 +1048,7 @@ function cloze(s){
  const w=WP.find(x=>x.en===s.w),d=shuf(WP.filter(x=>x.k===w.k&&x.en!==w.en)).slice(0,3);
  return {t:'mc',w:w.en,sent:`${s.tr}<br><b style="color:var(--brand)">${s.blank}</b>`,q:'Boşluğu doldur',opts:shuf([w.en,...d.map(x=>x.en)]),ans:w.en};
 }
-let PM='cards',BQ='',BF='all',BU='';
+let PM='cards',BQ='',BF='all',BU='',BN=20;
 const isKnown=w=>S.learned.includes(w.en)||S.done.includes(w.s);
 const bookWords=()=>WP.filter(isKnown);
 function paintBook(){
@@ -1063,10 +1063,10 @@ function paintBook(){
  if(BF==='due')list=list.filter(w=>due.has(w.en));
  if(q)list=list.filter(w=>fold(w.en).includes(q)||fold(w.tr).includes(q));
  if(!list.length){el.innerHTML='<p style="color:var(--mute);text-align:center;padding:14px">Bu filtreyle kelime bulunamadı.</p>';return}
- el.innerHTML=`<div style="color:var(--mute);font-size:13px;margin-bottom:4px">${list.length} kelime</div>`+list.map(w=>{
+ el.innerHTML=`<div style="color:var(--mute);font-size:13px;margin-bottom:4px">${list.length} kelime</div>`+list.slice(0,BN).map(w=>{
   const b=(S.box[w.en]||{b:1}).b,weak=S.weak.includes(w.en);
   const kn=isKnown(w),chip=!kn?['Henüz değil','var(--mute)']:weak?['Zayıf','var(--bad)']:b>=5?['Usta','var(--gold)']:b>=3?['Pekişiyor','var(--good)']:['Yeni','var(--brand)'];
-  return `<div class="row"${kn?'':' style="opacity:.55"'}><span style="font-size:28px">${w.e}</span><div class="n"><b>${esc(w.en)}</b><br><span style="color:var(--mute)">${esc(w.tr)}</span></div><span style="font-size:12px;color:${chip[1]}">${chip[0]}</span><button class="x-btn" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button></div>`}).join('');
+  return `<div class="row"${kn?'':' style="opacity:.55"'}><span style="font-size:28px">${w.e}</span><div class="n"><b>${esc(w.en)}</b><br><span style="color:var(--mute)">${esc(w.tr)}</span></div><span style="font-size:12px;color:${chip[1]}">${chip[0]}</span><button class="x-btn" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button></div>`}).join('')+(list.length>BN?`<button class="btn ghost" data-bmore="1" style="margin-top:12px">Daha fazla göster (${list.length-BN})</button>`:'');
 }
 function openPicker(m){
  PM=m;
@@ -1139,7 +1139,8 @@ document.addEventListener('click',e=>{
   if(d.act==='wagain'){W.flip=false;paintCard();speak(W.q[0].en);return}
   if(d.act==='wquit'){closeLesson();return}
  }
- if(d.bf){BF=d.bf;render();return}
+ if(d.bf){BF=d.bf;BN=20;render();return}
+ if(d.bmore!==undefined){BN+=30;paintBook();return}
  if(d.wgoal){S.wGoal=+d.wgoal;save();render();return}
  if(d.level!==undefined){const first=!S.level,lv=+d.level;S.level=lv+1;S.done=[...new Set((first?[]:S.done).concat(['l1','l2','l3','l4','l5','l6'].slice(0,[0,3,6][lv])))];save();closeLesson();return}
  if(d.act==='level'){showLevel();return}
@@ -1205,8 +1206,8 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('change',e=>{if(e.target.id==='bf'){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>bkApply(String(r.result));r.readAsText(f)}e.target.value=''}if(e.target.id==='pf')setPhoto(e.target.files[0]);if(e.target.id==='pn'){S.name=e.target.value.trim();save();render()}if(e.target.id==='rt'){S.rem=S.rem||{on:false,last:''};S.rem.t=e.target.value||'19:00';S.rem.last='';save();if(NATIVE)remSync()}if(e.target.id==='pc'){S.city=e.target.value.trim();save()}if(e.target.id==='pb'){S.bio=e.target.value.trim();save()}});
-document.addEventListener('input',e=>{if(e.target.id==='bs'){BQ=e.target.value;paintBook()}});
-document.addEventListener('change',e=>{if(e.target.id==='bu'){BU=e.target.value;paintBook()}});
+document.addEventListener('input',e=>{if(e.target.id==='bs'){BQ=e.target.value;BN=20;paintBook()}});
+document.addEventListener('change',e=>{if(e.target.id==='bu'){BU=e.target.value;BN=20;paintBook()}});
 document.addEventListener('input',e=>{if(L&&e.target.id==='ti'){L.typed=e.target.value;const b=document.querySelector('#lf .btn');if(b)b.disabled=!L.typed.trim()}});
 document.addEventListener('keydown',e=>{
  if(!L||e.key!=='Enter')return;
