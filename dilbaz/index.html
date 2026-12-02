@@ -88,6 +88,15 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 .q{font-size:22px;font-weight:900;line-height:1.25;text-wrap:balance}
 .big{font-size:76px;text-align:center;padding:6px 0}
 .opts{display:grid;gap:10px}
+.srow{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0}
+.srow+.srow{border-top:1px solid var(--line)}
+.sic{width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--brand) 12%,var(--card));display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.slb{flex:1;font-weight:800;font-size:16px;line-height:1.25}
+.slb small{display:block;font-weight:600;font-size:12.5px;color:var(--mute);margin-top:1px}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;border:0;padding:0;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.sw.on{background:var(--brand)}
+.sw.on::after{transform:translateX(20px)}
 .opt{padding:14px 16px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);font-size:18px;text-align:left;display:flex;gap:12px;align-items:center}
 .opt kbd{font:inherit;font-size:13px;border:2px solid var(--line);border-radius:8px;padding:1px 7px;color:var(--mute)}
 .opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--card));color:var(--brand)}
@@ -559,8 +568,8 @@ function sfx(k){
  if(S.vib!==false&&navigator.vibrate)try{navigator.vibrate(V[k])}catch(e){}
 }
 function sndCard(){
- const row=(k,t,on)=>`<button class="opt" data-act="${k}" style="margin-top:8px"><span style="flex:1">${t}</span><b>${on?'Açık':'Kapalı'}</b></button>`;
- return `<div class="card"><b>Ses ve titreşim</b>${row('tsnd','🔊 Ses efektleri',S.snd!==false)}${row('tvib','📳 Titreşim',S.vib!==false)}</div>`;
+ const row=(k,ic,t,on)=>`<div class="srow"><span class="sic">${ic}</span><span class="slb">${t}</span><button class="sw${on?' on':''}" data-act="${k}" role="switch" aria-checked="${on}" aria-label="${t}"></button></div>`;
+ return `<div class="card" style="padding-top:6px;padding-bottom:6px">${row('tsnd','🔊','Ses efektleri',S.snd!==false)}${row('tvib','📳','Titreşim',S.vib!==false)}</div>`;
 }
 function bkCard(){
  return `<div class="card"><b>Yedekleme</b><div style="font-size:13px;color:var(--mute);margin:4px 0 10px">İlerlemeni dosyaya kaydet, başka telefonda geri yükle.</div>
@@ -710,9 +719,10 @@ function remCheck(){
 function remCard(){
  const ok=NATIVE||'Notification' in window,r=S.rem||{on:false,t:'19:00'},den=!NATIVE&&ok&&Notification.permission==='denied';
  if(!ok)return `<div class="card" style="color:var(--mute);font-size:14px;line-height:1.5">Bu tarayıcı bildirimleri desteklemiyor. iPhone'da uygulamayı ana ekrana ekleyip oradan açarsan (iOS 16.4+) çalışabilir.</div>`;
- return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Günlük hatırlatma</b><button class="btn ${r.on?'':'ghost'}" style="padding:8px 16px" data-act="remtoggle">${r.on?'Açık':'Kapalı'}</button></div>
- <div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span style="color:var(--mute)">Saat</span><input id="rt" type="time" class="ti" value="${r.t}" style="padding:8px;font-size:16px;width:auto"><button class="btn ghost" style="padding:8px 14px;margin-left:auto" data-act="remtest">Dene</button></div>
- <div style="margin-top:10px;font-size:12.5px;color:var(--mute);line-height:1.5">${NATIVE?'Her gün seçtiğin saatte hatırlatır. İzin kapalıysa iPhone Ayarlar > Dilbaz > Bildirimler bölümünden aç.':den?'Bildirim izni engellenmiş; tarayıcı ayarlarından izin ver.':'Bugünkü dersi yapmadıysan, seçtiğin saatten sonra uygulama açıkken/arka plandayken hatırlatır. Uygulama tamamen kapalıysa telefon hatırlatamayabilir.'}</div></div>`;
+ return `<div class="card" style="padding-top:6px;padding-bottom:12px"><div class="srow"><span class="sic">🔔</span><span class="slb">Günlük hatırlatma<small>Her gün seçtiğin saatte</small></span><button class="sw${r.on?' on':''}" data-act="remtoggle" role="switch" aria-checked="${!!r.on}" aria-label="Günlük hatırlatma"></button></div>
+ <div class="srow"><span class="sic">⏰</span><span class="slb">Saat</span><input id="rt" type="time" class="ti" value="${r.t}" style="padding:8px 10px;font-size:16px;width:auto"></div>
+ <button class="btn ghost" style="padding:10px;margin-top:6px;width:100%;font-size:14px" data-act="remtest">📨 Deneme bildirimi gönder</button>
+ <div style="margin-top:10px;font-size:12.5px;color:var(--mute);line-height:1.5">${NATIVE?'İzin kapalıysa iPhone Ayarlar > Dilbaz > Bildirimler bölümünden aç.':den?'Bildirim izni engellenmiş; tarayıcı ayarlarından izin ver.':'Bugünkü dersi yapmadıysan, seçtiğin saatten sonra uygulama açıkken/arka plandayken hatırlatır. Uygulama tamamen kapalıysa telefon hatırlatamayabilir.'}</div></div>`;
 }
 function logAdd(o){
  const t=day(0),e=S.log[t]||(S.log[t]={xp:0,w:0,l:0,c:0,n:0});
