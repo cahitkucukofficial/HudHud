@@ -631,7 +631,7 @@ const STORIES=[
 let SV=null;
 function storyCard(){
  const n=Object.keys(S.stories||{}).length;
- return `<button class="opt" data-act="stories" style="margin-top:10px"><span style="font-size:26px">📖</span><span style="flex:1">Hikâyeler<br><small style="color:var(--mute);font-size:12px">${n}/${STORIES.length} okundu · kısa diyaloglar</small></span></button>`;
+ return `<button class="opt" data-act="stories" style="margin-top:10px;width:100%"><span style="font-size:26px">📖</span><span style="flex:1">Hikâyeler<br><small style="color:var(--mute);font-size:12px">${n}/${STORIES.length} okundu · kısa diyaloglar</small></span></button>`;
 }
 function aboutPanel(){
  const it=(e,t,d)=>`<div style="display:flex;gap:12px;padding:12px 0;border-bottom:2px solid var(--line)"><span style="font-size:24px;line-height:1.2">${e}</span><div style="flex:1"><b style="font-size:15px">${t}</b><div style="color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px;font-weight:700">${d}</div></div></div>`;
