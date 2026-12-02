@@ -692,7 +692,7 @@ gorunur(uclu,function(v){heroG=v;hd.forEach(function(d,k){v?setTimeout(d.baslat,
 function kartKur(){var kk=$('#kartlar');kk.innerHTML='';
  A.forEach(function(a,k){var c=el('button','uk','<div class="st"><img class="'+(a.sz?'sz':'')+'" src="'+a.icon+'" alt="'+a.ad+'"><div><h3>'+an(a,1)+'</h3><span class="durum d-'+a.durK+'">'+t(a.durK)+'</span></div></div><p>'+t(a.kisaK)+'</p><span class="git">'+t('incele')+'</span>');c.style.setProperty('--r',a.renk);
   c.onclick=function(){sec(k);$('#ozellikler').scrollIntoView({behavior:'smooth'})};kk.appendChild(c)})}
-A.forEach(function(a){{var yk=$('#ikonlar'),im=el('img',null);im.src=a.icon;im.alt=a.ad;if(a.sz)im.className='sz';if(a.url&&a.durK==='yayinda'){var l=el('a','ikl');l.href=a.url;l.target='_blank';l.rel='noopener';l.title=a.ad;l.setAttribute('aria-label',a.ad+' — App Store');l.appendChild(im);yk.appendChild(l)}else yk.appendChild(im)}});
+A.forEach(function(a){{if(a.id==='dilbaz')return;var yk=$('#ikonlar'),im=el('img',null);im.src=a.icon;im.alt=a.ad;if(a.sz)im.className='sz';if(a.url&&a.durK==='yayinda'){var l=el('a','ikl');l.href=a.url;l.target='_blank';l.rel='noopener';l.title=a.ad;l.setAttribute('aria-label',a.ad+' — App Store');l.appendChild(im);yk.appendChild(l)}else yk.appendChild(im)}});
 var anahtarlar=$$('[data-anahtar]');
 anahtarlar.forEach(function(w){A.forEach(function(a,k){var b=el('button',null,'<img class="'+(a.sz?'sz':'')+'" src="'+a.icon+'" alt="'+a.ad+'">'+an(a,0));b.onclick=function(){sec(k)};w.appendChild(b)})});
 /* özellikler */
