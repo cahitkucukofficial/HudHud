@@ -140,9 +140,10 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 
 .dh{display:flex;justify-content:space-between;align-items:flex-end;margin:22px 16px 8px;padding:16px;border-radius:22px;background:linear-gradient(135deg,var(--brand),#7B5CFF);color:#fff;box-shadow:0 10px 24px -10px var(--brand)}
 .dh small{display:block;font-size:12px;opacity:.85;letter-spacing:.06em;text-transform:uppercase}.dh b{font-size:20px;font-weight:900}
+.dh{width:calc(100% - 32px);text-align:left;font:inherit;align-items:center;gap:10px;cursor:pointer}.dh>div{flex:1;min-width:0}.dh .chv{font-size:20px;line-height:1;transition:transform .2s;flex:none}.dh[aria-expanded=true] .chv{transform:rotate(180deg)}.dh.dn{background:linear-gradient(135deg,#2E9E6B,#3DB27C);box-shadow:0 10px 24px -12px #2E9E6B}.dh.lk{background:linear-gradient(135deg,#8C96AB,#A3ACBE);box-shadow:none}.sbar{display:flex;gap:8px;margin:10px 16px 0}.sbar button{flex:1;padding:8px;font-size:13px}
 .dp{background:rgba(255,255,255,.22);padding:4px 10px;border-radius:12px;font-size:14px;font-weight:900}
 .dbar{height:6px;margin:0 20px 12px;border-radius:4px;background:var(--line);overflow:hidden}.dbar i{display:block;height:100%;background:var(--gold);border-radius:4px}
-.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.dg[hidden]{display:none}.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
 .dc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px;border-radius:20px;background:var(--card);border:2px solid var(--line);box-shadow:0 6px 16px -10px rgba(20,30,60,.35);transition:transform .12s}
 .dc:active{transform:scale(.97)}
 .dc .di{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--brand) 14%,var(--card))}
@@ -795,10 +796,13 @@ function renderView(){
   <div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Günlük kelime hedefi</b><span style="color:var(--mute)">${S.wToday}/${S.wGoal}</span></div><div class="bar" style="height:10px;margin:8px 0 12px"><i style="width:${Math.min(100,S.wToday/S.wGoal*100)}%"></i></div><div class="grid2" style="margin-top:0"><button class="btn" style="padding:10px;font-size:14px" data-act="cards">Kelime kartları</button><button class="btn ghost" style="padding:10px;font-size:14px" data-act="sents">Cümle pratiği</button></div><small style="color:var(--mute);font-size:12px;display:block;margin-top:8px">${S.learned.length} kelime öğrendin</small></div>
   <button class="card" data-lesson="practice" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🔁</span><span><b>Kelime tekrarı</b><br><small style="color:var(--mute);font-size:13px">${dueWords().length?dueWords().length+' kelime tekrar zamanı':S.weak.length?S.weak.length+' zayıf kelime':'Öğrendiklerini pekiştir'}</small></span></button>${questCard()}${storyCard()}</div>`;
   h+=`<button class="opt" data-act="levels" style="margin:10px 16px 0;width:calc(100% - 32px)"><span style="font-size:26px">🎓</span><span style="flex:1">Seviyeler<br><small style="color:var(--mute);font-size:12px">Pre A1 → A2 · her seviyenin açıklaması</small></span></button>`;
+  S.sopen=S.sopen||{};const curU=UNITS.findIndex((u,ui)=>u.ls.some((l,k)=>!S.done.includes(l.id)&&unlocked(UNITS.slice(0,ui).reduce((n,x)=>n+x.ls.length,0)+k)));
+  h+=`<div class="sbar"><button class="btn ghost" data-act="secall">Tümünü aç</button><button class="btn ghost" data-act="secnone">Tümünü kapat</button></div>`;
   UNITS.forEach((u,ui)=>{
    const lv=LEVELS.find(v=>v.a===ui);if(lv){const t=lvStat(lv);h+=`<div style="margin:22px 16px -10px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:var(--card,transparent)"><b>${lv.e} ${lv.n} <span style="color:var(--mute);font-weight:700">· ${lv.c}</span></b><div style="font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4">${lv.d}</div><div style="font-size:12px;color:var(--mute);margin-top:4px">${t.ws} kelime · ${t.dn}/${t.ls} ünite</div></div>`}
    const dn=u.ls.filter(l=>S.done.includes(l.id)).length;
-   h+=`<div class="dh"><div><small>${u.t}</small><b>${u.n}</b></div><span class="dp">${dn}/${u.ls.length}</span></div><div class="dbar"><i style="width:${Math.round(dn/u.ls.length*100)}%"></i></div><div class="dg">`;
+   const sk=u.ls[0].id,isOpen=S.sopen[sk]!==undefined?S.sopen[sk]:ui===curU,all=dn===u.ls.length,locked=!all&&!u.ls.some((l,k)=>unlocked(idx+k));
+   h+=`<button class="dh ${all?'dn':locked?'lk':''}" data-usec="${sk}" aria-expanded="${isOpen}"><div><small>${u.t}</small><b>${u.n}</b></div><span class="dp">${dn}/${u.ls.length}</span><span class="chv" aria-hidden="true">⌄</span></button><div class="dbar"><i style="width:${Math.round(dn/u.ls.length*100)}%"></i></div><div class="dg"${isOpen?'':' hidden'}>`;
    u.ls.forEach((l,k)=>{
     const i=idx++,done=S.done.includes(l.id),open=unlocked(i),cur=open&&!done;
     const cr=S.crowns[l.id]||0;
@@ -1152,6 +1156,8 @@ document.addEventListener('click',e=>{
  if(d.mode!==undefined){S.mode=d.mode;save();applyAccent();render();return}
  if(d.accent!==undefined){S.accent=+d.accent;save();applyAccent();render();return}
  if(d.sprac){const u=UNITS.find(x=>x.ls[0].id===d.sprac);if(!u||!u.ls.some(l=>S.done.includes(l.id))){toast('Önce bu bölümden bir ders bitir');return}PS=d.sprac;openLesson('practice');return}
+ if(d.usec){S.sopen=S.sopen||{};const cur=t.getAttribute('aria-expanded')==='true';S.sopen[d.usec]=!cur;save();render();return}
+ if(d.act==='secall'||d.act==='secnone'){S.sopen=S.sopen||{};UNITS.forEach(u=>S.sopen[u.ls[0].id]=d.act==='secall');save();render();return}
  if(d.lesson){openLesson(d.lesson);return}
  if(d.act==='reset'){S={xp:120,streak:4,hearts:5,done:['l1'],today:false,tab:'me',accent:0,goal:20,day:'',todayXp:0,weak:[],learned:[],wToday:0,wGoal:5,free:false,box:{},name:'',city:'',bio:'',rem:{on:false,t:'19:00',last:''},photo:'',crowns:{},freezes:0,lastActive:'',note:'',log:{},skip:0,stories:{},gems:0,qd:{d:'',cl:[]},mon:{m:'',l:0,c:0}};save();applyAccent();render();return}
  if(d.act==='close'){closeLesson();return}
