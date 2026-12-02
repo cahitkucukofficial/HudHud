@@ -1001,7 +1001,7 @@ document.addEventListener('click',e=>{
  if(W){
   if(d.act==='wflip'){W.flip=true;paintCard();speak(W.q[0].en);return}
   if(d.act==='wgot'){const w=W.q.shift();if(!S.learned.includes(w.en)){S.learned.push(w.en);S.box[w.en]={b:1,d:day(1)}}S.wToday++;W.got++;W.flip=false;save();paintCard();return}
-  if(d.act==='wagain'){W.q.push(W.q.shift());W.flip=false;paintCard();return}
+  if(d.act==='wagain'){W.flip=false;paintCard();speak(W.q[0].en);return}
   if(d.act==='wquit'){closeLesson();return}
  }
  if(d.bf){BF=d.bf;render();return}
