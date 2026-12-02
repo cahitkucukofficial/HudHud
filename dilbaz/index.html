@@ -688,7 +688,8 @@ function renderView(){
   });
   v.innerHTML=h;
  }else if(S.tab==='book'){
-  v.innerHTML=`<div class="pad"><h2>Kelime defteri</h2><input id="bs" class="ti" placeholder="Ara (İngilizce ya da Türkçe)" value="${esc(BQ)}" aria-label="Kelime ara"><div style="display:flex;gap:8px;margin:12px 0">${[['all','Tümü'],['weak','Zayıf'],['due','Tekrar zamanı']].map(([k,l])=>`<button class="fchip ${BF===k?'on':''}" data-bf="${k}">${l}</button>`).join('')}</div><div class="card" id="bl"></div></div>`;
+  const bk=new Set(WP.filter(isKnown).map(w=>w.en)).size,bt=new Set(WP.map(w=>w.en)).size;
+  v.innerHTML=`<div class="pad"><h2>Kelime defteri</h2><div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${bt} kelimeden ${bk}'ini öğrendin</b><span style="color:var(--mute)">%${Math.round(bk/bt*100)}</span></div><div class="bar" style="height:10px;margin-top:8px"><i style="width:${bk/bt*100}%"></i></div></div><input id="bs" class="ti" placeholder="Ara (İngilizce ya da Türkçe)" value="${esc(BQ)}" aria-label="Kelime ara"><select id="bu" class="ti" aria-label="Ünite" style="margin-top:10px;padding:10px;font-size:15px"><option value="">Tüm üniteler</option>${ORDER.map(id=>{const u=ALL.find(x=>x.id===id);return `<option value="${id}"${BU===id?' selected':''}>${esc(u.icon||'')} ${esc(u.title)}</option>`}).join('')}</select><div style="display:flex;gap:8px;margin:12px 0">${[['all','Tümü'],['weak','Zayıf'],['due','Tekrar zamanı']].map(([k,l])=>`<button class="fchip ${BF===k?'on':''}" data-bf="${k}">${l}</button>`).join('')}</div><div class="card" id="bl"></div></div>`;
   paintBook();
  }else if(S.tab==='rank'){
   const others=[['Elif',1480],['Mert',1210],['Zeynep',960],['Can',640],['Defne',410],['Burak',230]];
@@ -916,22 +917,25 @@ function cloze(s){
  const w=WP.find(x=>x.en===s.w),d=shuf(WP.filter(x=>x.k===w.k&&x.en!==w.en)).slice(0,3);
  return {t:'mc',w:w.en,sent:`${s.tr}<br><b style="color:var(--brand)">${s.blank}</b>`,q:'Boşluğu doldur',opts:shuf([w.en,...d.map(x=>x.en)]),ans:w.en};
 }
-let PM='cards',BQ='',BF='all';
-const bookWords=()=>WP.filter(w=>S.learned.includes(w.en)||S.done.includes(w.s));
+let PM='cards',BQ='',BF='all',BU='';
+const isKnown=w=>S.learned.includes(w.en)||S.done.includes(w.s);
+const bookWords=()=>WP.filter(isKnown);
 function paintBook(){
  const el=$('#bl');if(!el)return;
  const due=new Set(dueWords().map(w=>w.en)),q=fold(BQ);
- let list=bookWords();const ix=w=>S.learned.indexOf(w.en);list.sort((a,b)=>ix(b)-ix(a));
- const total=list.length;
+ const ix=w=>S.learned.indexOf(w.en);
+ let list=BF==='all'?WP.slice():bookWords();
+ if(BU)list=list.filter(w=>w.s===BU);
+ const seen=new Set();list=list.filter(w=>!seen.has(w.en)&&seen.add(w.en));
+ list.sort((a,b)=>(isKnown(b)-isKnown(a))||(isKnown(a)?ix(b)-ix(a):0));
  if(BF==='weak')list=list.filter(w=>S.weak.includes(w.en));
  if(BF==='due')list=list.filter(w=>due.has(w.en));
  if(q)list=list.filter(w=>fold(w.en).includes(q)||fold(w.tr).includes(q));
- if(!total){el.innerHTML='<p style="color:var(--mute);text-align:center;padding:14px">Henüz kelime yok. Kelime kartlarıyla öğrenmeye başla.</p><button class="btn" data-act="cards">Kelime kartları</button>';return}
  if(!list.length){el.innerHTML='<p style="color:var(--mute);text-align:center;padding:14px">Bu filtreyle kelime bulunamadı.</p>';return}
  el.innerHTML=`<div style="color:var(--mute);font-size:13px;margin-bottom:4px">${list.length} kelime</div>`+list.map(w=>{
   const b=(S.box[w.en]||{b:1}).b,weak=S.weak.includes(w.en);
-  const chip=weak?['Zayıf','var(--bad)']:b>=5?['Usta','var(--gold)']:b>=3?['Pekişiyor','var(--good)']:['Yeni','var(--brand)'];
-  return `<div class="row"><span style="font-size:28px">${w.e}</span><div class="n"><b>${esc(w.en)}</b><br><span style="color:var(--mute)">${esc(w.tr)}</span></div><span style="font-size:12px;color:${chip[1]}">${chip[0]}</span><button class="x-btn" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button></div>`}).join('');
+  const kn=isKnown(w),chip=!kn?['Henüz değil','var(--mute)']:weak?['Zayıf','var(--bad)']:b>=5?['Usta','var(--gold)']:b>=3?['Pekişiyor','var(--good)']:['Yeni','var(--brand)'];
+  return `<div class="row"${kn?'':' style="opacity:.55"'}><span style="font-size:28px">${w.e}</span><div class="n"><b>${esc(w.en)}</b><br><span style="color:var(--mute)">${esc(w.tr)}</span></div><span style="font-size:12px;color:${chip[1]}">${chip[0]}</span><button class="x-btn" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button></div>`}).join('');
 }
 function openPicker(m){
  PM=m;
@@ -1066,6 +1070,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{if(e.target.id==='bf'){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>bkApply(String(r.result));r.readAsText(f)}e.target.value=''}if(e.target.id==='pf')setPhoto(e.target.files[0]);if(e.target.id==='pn'){S.name=e.target.value.trim();save();render()}if(e.target.id==='rt'){S.rem=S.rem||{on:false,last:''};S.rem.t=e.target.value||'19:00';S.rem.last='';save();if(NATIVE)remSync()}if(e.target.id==='pc'){S.city=e.target.value.trim();save()}if(e.target.id==='pb'){S.bio=e.target.value.trim();save()}});
 document.addEventListener('input',e=>{if(e.target.id==='bs'){BQ=e.target.value;paintBook()}});
+document.addEventListener('change',e=>{if(e.target.id==='bu'){BU=e.target.value;paintBook()}});
 document.addEventListener('input',e=>{if(L&&e.target.id==='ti'){L.typed=e.target.value;const b=document.querySelector('#lf .btn');if(b)b.disabled=!L.typed.trim()}});
 document.addEventListener('keydown',e=>{
  if(!L||e.key!=='Enter')return;
