@@ -817,7 +817,7 @@ function renderView(){
  if(S.tab==='learn'){
   let idx=0,h=`<div class="pad" style="padding-bottom:0">${revCard()}<div class="card mas" style="color:var(--brand)">${bird(52,'happy',4)}<div style="color:var(--ink);font-size:16px;flex:1">${S.today?'Bugünkü dersi bitirdin, serin devam ediyor!':'Merhaba'+(S.name?' '+esc(S.name):'')+'! Serini korumak için bugün bir ders yap.'}<div class="bar" style="height:10px;margin-top:8px"><i style="width:${Math.min(100,S.todayXp/S.goal*100)}%"></i></div><small style="color:var(--mute);font-size:12px">Günlük hedef ${S.todayXp}/${S.goal} XP</small><div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;flex-wrap:wrap"><span style="white-space:nowrap">❄️ ${S.freezes||0} seri dondurucu</span><button class="fchip" style="white-space:nowrap" data-act="buyfreeze">Al · 50 XP</button></div></div></div>
   <div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Günlük kelime hedefi</b><span style="color:var(--mute)">${S.wToday}/${S.wGoal}</span></div><div class="bar" style="height:10px;margin:8px 0 12px"><i style="width:${Math.min(100,S.wToday/S.wGoal*100)}%"></i></div><div class="grid2" style="margin-top:0;grid-auto-rows:1fr;align-items:stretch"><button class="btn" style="padding:10px;font-size:14px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border-bottom-width:4px;box-sizing:border-box" data-act="cards">Kelime kartları</button><button class="btn ghost" style="padding:10px;font-size:14px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border-bottom-width:4px;box-sizing:border-box" data-act="sents">Cümle pratiği</button></div><small style="color:var(--mute);font-size:12px;display:block;margin-top:8px">${S.learned.length} kelime öğrendin</small></div>
-  <button class="card" data-lesson="practice" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🔁</span><span><b>Kelime tekrarı</b><br><small style="color:var(--mute);font-size:13px">${dueWords().length?dueWords().length+' kelime tekrar zamanı':S.weak.length?S.weak.length+' zayıf kelime':'Öğrendiklerini pekiştir'}</small></span></button>${spCards()}${questCard()}${storyCard()}</div>`;
+  <button class="card" data-lesson="practice" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🔁</span><span><b>Kelime tekrarı</b><br><small style="color:var(--mute);font-size:13px">${dueWords().length?dueWords().length+' kelime tekrar zamanı':S.weak.length?S.weak.length+' zayıf kelime':'Öğrendiklerini pekiştir'}</small></span></button>${pqCard()}${spCards()}${questCard()}${storyCard()}</div>`;
   h+=`<button class="opt" data-act="levels" style="margin:10px 16px 0;width:calc(100% - 32px)"><span style="font-size:26px">🎓</span><span style="flex:1">Seviyeler<br><small style="color:var(--mute);font-size:12px">Pre A1 → A2 · her seviyenin açıklaması</small></span></button>`;
   S.sopen=S.sopen||{};const curU=UNITS.findIndex((u,ui)=>u.ls.some((l,k)=>!S.done.includes(l.id)&&unlocked(UNITS.slice(0,ui).reduce((n,x)=>n+x.ls.length,0)+k)));
   {const nO=UNITS.filter(u=>S.sopen[u.ls[0].id]).length;h+=`<div class="sbar"><button class="btn ghost${nO===UNITS.length?' on':''}" data-act="secall">Tümünü aç</button><button class="btn ghost${nO===0?' on':''}" data-act="secnone">Tümünü kapat</button></div>`}
@@ -843,10 +843,7 @@ function renderView(){
   v.innerHTML=`<div class="pad"><h2>Kelime defteri</h2><div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${bt} kelimeden ${bk}'ini öğrendin</b><span style="color:var(--mute)">%${Math.round(bk/bt*100)}</span></div><div class="bar" style="height:10px;margin-top:8px"><i style="width:${bk/bt*100}%"></i></div></div><input id="bs" class="ti" placeholder="Ara (İngilizce ya da Türkçe)" value="${esc(BQ)}" aria-label="Kelime ara"><select id="bu" class="ti" aria-label="Ünite" style="margin-top:10px;padding:10px;font-size:15px"><option value="">Tüm üniteler</option>${ORDER.map(id=>{const u=ALL.find(x=>x.id===id);return `<option value="${id}"${BU===id?' selected':''}>${esc(u.icon||'')} ${esc(u.title)}</option>`}).join('')}</select><div class="fchips">${[['all','📚','Tümü'],['weak','⚠️','Zayıf'],['due','⏰','Tekrar']].map(([k,i,l])=>`<button class="fchip ${BF===k?'on':''}" data-bf="${k}"><span>${i}</span>${l}</button>`).join('')}</div><div class="card" id="bl"></div></div>`;
   paintBook();
  }else if(S.tab==='rank'){
-  const others=[['Elif',1480],['Mert',1210],['Zeynep',960],['Can',640],['Defne',410],['Burak',230]];
-  const all=others.concat([[S.name||'Sen',S.xp,1]]).sort((a,b)=>b[1]-a[1]);
-  v.innerHTML=`<div class="pad"><h2>Haftalık sıralama</h2><div class="card">${all.map((p,i)=>
-   `<div class="row lbr ${p[2]?'me':''}"><b style="width:22px">${i+1}</b><span class="av" style="overflow:hidden">${p[2]&&S.photo?`<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p[2]&&S.av!=null&&AVS[S.av]?avSvg(S.av,30):esc(p[0][0])}</span><span class="n">${esc(p[0])}</span><span class="x">${p[1]} XP</span></div>`).join('')}</div></div>`;
+  v.innerHTML=lgView();
  }else{
   v.innerHTML=`<div class="pad"><h2>Profil</h2><div class="card" style="display:flex;gap:14px;align-items:center;color:var(--brand)"><button data-act="pickphoto" aria-label="Fotoğraf seç" style="width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:${!S.photo&&S.av!=null&&AVS[S.av]?AVS[S.av].bg:'var(--line)'};flex:none">${S.photo?`<img src="${S.photo}" alt="Profil fotoğrafı" style="width:100%;height:100%;object-fit:cover">`:S.av!=null&&AVS[S.av]?avSvg(S.av,58):bird(56,'ok',2)}</button>
   <div style="flex:1;color:var(--ink)"><input id="pn" class="ti" maxlength="20" value="${esc(S.name)}" placeholder="Adını yaz" aria-label="Adın" style="padding:10px;font-size:18px"><div style="display:flex;gap:14px;margin-top:6px;font-size:13px"><button data-act="pickphoto" style="color:var(--brand)">${S.photo?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${S.photo?'<button data-act="rmphoto" style="color:var(--mute)">Kaldır</button>':''}</div></div></div><input type="file" id="pf" accept="image/*" hidden>
@@ -856,6 +853,7 @@ function renderView(){
   <div class="grid2"><div class="tile"><small>Günlük seri</small><b>${S.streak}</b></div><div class="tile"><small>Toplam XP</small><b>${S.xp}</b></div>
   <div class="tile"><small>Biten ders</small><b>${S.done.length}/${ALL.length}</b></div><div class="tile"><small>Kalp</small><b>${S.hearts}/5</b></div><div class="tile"><small>Taç</small><b>${crownsTotal()}/${ALL.length*3}</b></div><div class="tile"><small>Öğrenilen kelime</small><b>${S.learned.length}</b></div></div>
   <h2 style="margin-top:18px;font-size:18px">Seri koruması</h2>${vacCard()}
+  <h2 style="margin-top:18px;font-size:18px">Arkadaşlar</h2>${friendCard()}
   <h2 style="margin-top:18px;font-size:18px">Son 7 gün</h2><div class="card">${weekCard()}</div>
   <h2 style="margin-top:18px;font-size:18px">Rozetler</h2><div class="grid3">${badges().map(b=>`<div class="tile bdg ${b.ok?'':'off'}"><span>${b.icon}</span><small>${b.name}</small></div>`).join('')}</div>
   <h2 style="margin-top:18px;font-size:18px">Seslendirme</h2><div class="card"><div style="display:flex;gap:10px"><button class="btn ${S.voice==='m'?'ghost':''}" style="padding:10px" data-voice="f">👩 Kadın</button><button class="btn ${S.voice==='m'?'':'ghost'}" style="padding:10px" data-voice="m">👨 Erkek</button></div><button class="btn ghost" style="padding:10px;margin-top:10px;width:100%" data-say="Hello! Nice to meet you. How are you today?">🔊 Sesi dene</button></div>
@@ -872,7 +870,7 @@ function renderView(){
   <button class="btn ghost" style="margin-top:16px" data-act="free">${S.free?'Dersleri tekrar kilitle':'Tüm dersleri aç'}</button>${NATIVE?'':'<button class="btn ghost" style="margin-top:10px" data-act="update">Güncellemeyi kontrol et</button>'}<button class="btn ghost" style="margin-top:10px" data-act="level">Seviyeyi değiştir</button><button class="btn ghost" style="margin-top:10px" data-act="reset">İlerlemeyi sıfırla</button><button class="btn ghost" style="margin-top:10px" data-act="about">Hakkında ve uyarılar</button><div style="margin-top:26px;padding-top:16px;border-top:2px solid var(--line);position:relative;text-align:center;color:var(--mute);font-size:12px;line-height:1.5"><span style="position:absolute;right:0;top:12px;font-size:11px">v${VER}</span><div style="display:inline-block;color:var(--brand)">${bird(44,'happy',4)}</div><div style="font-weight:900;color:var(--ink);font-size:14px;margin-top:2px">Hudhud Apps</div><div>Telif hakkı CK © 2026 Tüm hakları saklıdır.</div><div>Hudhud Apps. Ahmet Rauf Küçük</div></div></div>`;
  }
 }
-function render(){dayCheck();unlockCheck();renderTop();renderTabs();renderView()}
+function render(){dayCheck();unlockCheck();lgCheck();renderTop();renderTabs();renderView()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#app').appendChild(t);setTimeout(()=>t.remove(),1800)}
 
 /* ---------- ders ---------- */
@@ -955,8 +953,104 @@ function unlockCheck(){
  const first=!Array.isArray(S.avu);if(first)S.avu=[0];let ch=first;
  AV_RULES.forEach((r,i)=>{if(r&&!S.avu.includes(i)&&r.f()){S.avu.push(i);ch=true;if(!first)setTimeout(()=>toast('🎉 Yeni avatar: '+AVS[i].n),500)}});
  if(ch)save()}
-function closeLesson(){L=null;W=null;SP=null;spStop();hideLesson();render()}
 
+/* ---------- haftalık lig ---------- */
+const LG=[['Bronz','🟤'],['Gümüş','⚪'],['Altın','🟡'],['Safir','🔵'],['Yakut','🔴'],['Zümrüt','🟢'],['Ametist','🟣'],['İnci','🌕'],['Obsidyen','⚫'],['Elmas','💠']];
+const LG_NAMES=['Elif','Mert','Zeynep','Can','Defne','Burak','Ada','Kaan','Selin','Emre','Derya','Onur','Ece','Baran','Nehir','Yusuf','Azra','Arda','Melis','Efe','İrem','Tuna','Ceren','Kerem','Naz','Doruk','Sude','Alp','Beren','Deniz','Rüzgar','Işıl','Toprak','Pelin','Umut'];
+function wkStart(off=0){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);return d.toLocaleDateString('sv')}
+function rng(seed){let a=seed>>>0;return()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296}}
+function seedOf(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function wkXp(ws){let x=0;for(let i=0;i<7;i++){const d=new Date(ws+'T12:00:00');d.setDate(d.getDate()+i);const e=S.log[d.toLocaleDateString('sv')];if(e)x+=e.xp||0}return x}
+function lgBots(ws,tier,frac){
+ const r=rng(seedOf(ws+'|'+tier)),names=shuf2(LG_NAMES,r).slice(0,9),base=110+65*tier;
+ return names.map((n,j)=>{const target=Math.round(base*(.4+1.5*r())),off=r()*.45,av=Math.floor(r()*AVS.length),f=Math.max(0,Math.min(1,(frac-off)/(1-off)));return {n,x:Math.round(target*f),av}});
+}
+function shuf2(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function wkFrac(){const d=new Date(),k=(d.getDay()+6)%7;return Math.min(1,(k+(d.getHours()*60+d.getMinutes())/1440)/7)}
+function lgRank(ws,tier,frac,myXp){const rows=lgBots(ws,tier,frac).concat([{n:'me',x:myXp,me:1}]);rows.sort((a,b)=>(b.x-a.x)||(a.me?-1:1));return rows}
+function lgCheck(){
+ const ws=wkStart();
+ if(!S.lg){S.lg={w:ws,t:0};save();return}
+ if(S.lg.w===ws)return;
+ // geçen haftaları kapat (en fazla 1 hafta işlenir)
+ const prev=S.lg.w,rows=lgRank(prev,S.lg.t,1,wkXp(prev)),rank=rows.findIndex(r=>r.me)+1,xp=wkXp(prev);
+ let to=S.lg.t,res='stay';
+ if(xp>0&&rank<=3&&to<LG.length-1){to++;res='up';S.gems=(S.gems||0)+10}
+ else if(rank>=8&&to>0){to--;res='down'}
+ S.lgres={from:S.lg.t,to,rank,xp,res};
+ S.lg={w:ws,t:to};save();
+}
+function lgView(){
+ const ws=S.lg.w,tier=S.lg.t,frac=wkFrac(),my=wkXp(ws),rows=lgRank(ws,tier,frac,my);
+ const k=(new Date().getDay()+6)%7,left=7-k;
+ let res='';
+ if(S.lgres){const r=S.lgres,msg=r.res==='up'?`🎉 ${r.rank}. oldun, <b>${LG[r.to][0]} Ligi</b>'ne yükseldin! +10 💎`:r.res==='down'?`${r.rank}. oldun, <b>${LG[r.to][0]} Ligi</b>'ne düştün. Bu hafta geri çık!`:`${r.rank}. oldun, <b>${LG[r.to][0]} Ligi</b>'nde kaldın.`;
+  res=`<div class="card" style="margin-bottom:10px;border-color:${r.res==='up'?'var(--good)':r.res==='down'?'#E04B4B':'var(--line)'}"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:28px">${r.res==='up'?'🚀':r.res==='down'?'📉':'🏁'}</span><span style="flex:1;font-size:14px">Geçen hafta: ${msg}</span><button data-act="lgok" aria-label="Kapat" style="font-size:18px;color:var(--mute)">✕</button></div></div>`}
+ const n=rows.length;
+ const list=rows.map((p,i)=>{
+  const up=i<3&&tier<LG.length-1,dn=i>=n-3&&tier>0,zone=up?'<i style="color:var(--good);font-style:normal;font-size:12px">▲</i>':dn?'<i style="color:#E04B4B;font-style:normal;font-size:12px">▼</i>':'<i style="width:10px"></i>';
+  const av=p.me?(S.photo?`<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:S.av!=null&&AVS[S.av]?avSvg(S.av,30):esc((S.name||'Sen')[0])):avSvg(p.av,28);
+  return `<div class="row lbr ${p.me?'me':''}"><b style="width:22px">${i+1}</b><span class="av" style="overflow:hidden;${p.me?'':'background:'+AVS[p.av].bg}">${av}</span><span class="n">${p.me?esc(S.name||'Sen'):esc(p.n)}</span>${zone}<span class="x">${p.x} XP</span></div>`}).join('');
+ return `<div class="pad"><h2>${LG[tier][1]} ${LG[tier][0]} Ligi</h2><div style="color:var(--mute);font-size:14px;margin:-6px 0 12px">İlk 3 üst lige çıkar${tier>0?' · son 3 alt lige düşer':''} · ${left} gün kaldı</div>${res}<div class="card">${list}</div>
+ <div class="card" style="margin-top:10px;font-size:13px;color:var(--mute)">Lig, haftalık kazandığın XP ile belirlenir. Pazartesi yeni hafta başlar.</div></div>`}
+
+/* ---------- paylaş ---------- */
+const APP_LINK='https://apps.apple.com/app/id6841350236';
+async function shareTxt(text){
+ try{const P=NP('Share');if(P){await P.share({text,url:APP_LINK,dialogTitle:'Dilbaz Berra'});return}}catch(e){return}
+ try{if(navigator.share){await navigator.share({text,url:APP_LINK});return}}catch(e){return}
+ try{await navigator.clipboard.writeText(text+' '+APP_LINK);toast('Metin kopyalandı')}catch(e){toast(APP_LINK)}
+}
+function friendCard(){return `<div class="card"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🤝</span><span style="flex:1"><b>Arkadaşlarınla öğren</b><br><small style="color:var(--mute);font-size:13px">Birlikte çalışmak seriyi uzatır. Davet et ya da ilerlemeni paylaş.</small></span></div><div class="grid2" style="margin-top:12px"><button class="btn ghost" style="padding:10px;font-size:14px" data-act="invite">Davet et</button><button class="btn ghost" style="padding:10px;font-size:14px" data-act="shareprog">İlerlemeni paylaş</button></div></div>`}
+function closeLesson(){L=null;W=null;SP=null;PQ=null;spStop();hideLesson();render()}
+
+
+/* ---------- resimli tekrar ---------- */
+let PQ=null;
+function openPQ(){
+ const pool=shuf(WP.filter(w=>S.learned.includes(w.en)&&w.e));
+ if(pool.length<4){toast('Önce kelime kartlarından birkaç kelime öğren');return}
+ const dueS=new Set(dueWords().map(w=>w.en));
+ pool.sort((a,b)=>((S.weak.includes(b.en)?2:0)+(dueS.has(b.en)?1:0))-((S.weak.includes(a.en)?2:0)+(dueS.has(a.en)?1:0)));
+ PQ={items:pool.slice(0,8),i:0,got:0,st:'ask',hint:0,val:''};
+ $('#lesson').classList.add('on');paintPQ();
+}
+function pqMask(w,n){const t=w.en;let o='',k=0;for(const c of t){if(c===' ')o+='  ';else{o+=(k<n?c:'_')+' ';k++}}return o.trim()}
+function paintPQ(){
+ if(!PQ)return;if(PQ.i>=PQ.items.length)return finishPQ();
+ const w=PQ.items[PQ.i],ok=PQ.st==='ok',bad=PQ.st==='bad';
+ const fb=ok?`<div class="card" style="background:color-mix(in srgb,var(--good) 18%,var(--card));border-color:var(--good);text-align:center;font-weight:900;font-size:18px">Doğru! 🎉${PQ.typo?`<small style="display:block;font-weight:700;color:var(--mute)">Doğrusu: ${esc(w.en)}</small>`:''}</div>`
+ :bad?`<div class="card" style="background:color-mix(in srgb,#E04B4B 12%,var(--card));border-color:#E04B4B;text-align:center;font-weight:900">Doğrusu: <span style="color:var(--brand)">${esc(w.en)}</span></div>`
+ :`<div style="text-align:center;color:var(--mute);font-size:20px;letter-spacing:2px;font-weight:800;min-height:28px">${PQ.hint?pqMask(w,PQ.hint-1):''}</div>`;
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="pqquit" aria-label="Çık">✕</button><div class="bar"><i style="width:${PQ.i/PQ.items.length*100}%"></i></div><span class="stat xp">${BOLT}${PQ.got*2}</span></div>
+ <div class="lb"><div class="q">İngilizcesini yaz</div>
+ <div class="card" style="text-align:center;padding:22px 16px"><div class="big ${eA(w.e)}" style="font-size:96px;line-height:1.1">${w.e}</div><div style="font-size:18px;font-weight:800;margin-top:8px;color:var(--mute)">${esc(w.tr)}</div></div>
+ <input id="pqi" class="ti" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="İngilizcesi…" value="${esc(PQ.val)}" ${ok||bad?'disabled':''} style="font-size:22px;text-align:center;padding:14px">${fb}
+ ${ok||bad?`<div style="text-align:center"><button class="say" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button></div>`:''}</div>
+ <div class="lf">${ok||bad?'<button class="btn good" data-act="pqnext">Devam</button>':`<div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="btn ghost" data-act="pqhint">İpucu</button><button class="btn" data-act="pqcheck">Kontrol et</button></div>`}</div>`;
+ if(!ok&&!bad){const i=$('#pqi');if(i)setTimeout(()=>i.focus(),50)}
+}
+function pqCheck(){
+ if(!PQ||PQ.st!=='ask')return;const i=$('#pqi');const val=i?i.value:'';if(!val.trim())return;
+ const w=PQ.items[PQ.i],a=spNorm(val).replace(/'/g,''),b=spNorm(w.en).replace(/'/g,'');
+ const exact=a===b,typo=!exact&&b.length>=5&&spLev(a,b)<=1,good=exact||typo;
+ PQ.val=val;PQ.typo=typo;
+ if(good){PQ.st='ok';PQ.got++;sfx('ok')}else{PQ.st='bad';sfx('no')}
+ if(!good){if(!S.weak.includes(w.en))S.weak.push(w.en)}else if(!PQ.hint)S.weak=S.weak.filter(x=>x!==w.en);
+ {const bx=S.box[w.en]||{b:1};bx.b=good?Math.min(5,(bx.b||1)+1):1;bx.d=day(good?INT[bx.b]:1);S.box[w.en]=bx}
+ save();paintPQ();
+}
+function finishPQ(){
+ const g=PQ.got,tot=PQ.items.length,earn=g*2+(g===tot?3:0);
+ sfx('win');logAdd({xp:earn});S.xp+=earn;S.todayXp+=earn;S.pqn=(S.pqn||0)+1;
+ let bump=false;if(g>0){if(!S.today){S.today=true;S.streak++;bump=true}S.lastActive=day(0)}save();
+ $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',3)}</div><h1>${g===tot?'Hepsi doğru!':'Güzel iş!'}</h1><p>${g}/${tot} doğru${bump?` · seri ${S.streak} gün`:''}</p>
+ <div class="res"><div class="tile"><small>Kazanılan XP</small><b style="color:var(--brand)">+${earn}</b></div><div class="tile"><small>Doğru</small><b style="color:var(--good)">${g}/${tot}</b></div></div>
+ <div class="lf"><button class="btn good" data-act="pqquit">Devam</button></div></div>`;
+ PQ=null;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&PQ&&e.target&&e.target.id==='pqi'){e.preventDefault();pqCheck()}});
+function pqCard(){return `<button class="card" data-act="pqopen" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🖼️</span><span><b>Resimli tekrar</b><br><small style="color:var(--mute);font-size:13px">Resme bak, İngilizcesini yaz · her doğruya +2 XP</small></span></button>`}
 /* ---------- konuşma pratiği ---------- */
 const SP_SETS={
  mix:{t:'Karışık',ic:'🎲'},
@@ -1265,6 +1359,14 @@ document.addEventListener('click',e=>{
  if(d.act==='vacstart'){const n=+d.n;S.vac={s:day(0),e:day(n-1)};S.vacUsed=(S.vacUsed||0)+1;save();toast('🏖️ Tatil modu açıldı: '+n+' gün');render();return}
  if(d.act==='vacend'){if(S.vac)S.vac.e=day(-1);save();toast('Tatil bitti, dönüşün hayırlı olsun!');render();return}
  if(d.act==='rmphoto'){S.photo='';save();render();return}
+ if(d.act==='invite'){shareTxt('Dilbaz Berra ile İngilizce öğreniyorum, çok eğlenceli! Sen de dene.');return}
+ if(d.act==='shareprog'){const L0=LG[(S.lg&&S.lg.t)||0];shareTxt('🔥 '+S.streak+' günlük seri · ⚡ '+S.xp+' XP · '+L0[1]+' '+L0[0]+' Ligi — Dilbaz Berra ile İngilizce öğreniyorum!');return}
+ if(d.act==='lgok'){S.lgres=null;save();render();return}
+ if(d.act==='pqopen'){openPQ();return}
+ if(d.act==='pqcheck'){pqCheck();return}
+ if(d.act==='pqhint'){if(PQ&&PQ.st==='ask'){const i=$('#pqi');PQ.val=i?i.value:'';PQ.hint=Math.min(PQ.hint+1,3);paintPQ()}return}
+ if(d.act==='pqnext'){if(PQ){PQ.i++;PQ.st='ask';PQ.hint=0;PQ.val='';PQ.typo=false;paintPQ()}return}
+ if(d.act==='pqquit'){closeLesson();return}
  if(d.act==='spopen'){openSpeak(d.set);return}
  if(d.act==='spmic'){spMic();return}
  if(d.act==='spskip'){if(SP){spStop();SP.i++;SP.st='ask';SP.heard='';SP.tries=0;paintSpeak()}return}
