@@ -134,7 +134,7 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .lbl{text-align:center}.crs{font-size:12px;letter-spacing:2px}
 .lvl{font-size:12px;font-weight:900;color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 8px;border-radius:10px;white-space:nowrap}
-.fchips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}.fchip{padding:12px 4px 11px;border:2px solid var(--line);border-radius:14px;font-size:14px;font-weight:800;background:var(--card);color:var(--brand);box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;transition:transform .08s,box-shadow .08s}.fchip span{font-size:18px}.fchip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.fchips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.fchip{padding:12px 4px 11px;border:2px solid var(--line);border-radius:14px;font-size:14px;font-weight:800;background:var(--card);color:var(--brand);box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;transition:transform .08s,box-shadow .08s}.fchip span{font-size:18px}.fchip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .fchip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 0 var(--brand-d)}
 .mf{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .mas{display:flex;align-items:center;gap:12px}
@@ -645,7 +645,19 @@ const STORIES=[
  {id:'s7',t:'Hayvanat bahçesi',e:'🦁',L:[['Dad','Look! This is a lion.','Bak! Bu bir aslan.'],['Mina','It is big and strong!','Büyük ve güçlü!'],['Dad','And that is a monkey.','Şu da bir maymun.'],['Mina','The monkey is eating a banana.','Maymun muz yiyor.'],['Mina','I like the zoo.','Hayvanat bahçesini seviyorum.']],
   Q:[['Maymun ne yiyor?','Muz',['Muz','Elma','Havuç']],['Mina nereyi seviyor?','Hayvanat bahçesini',['Hayvanat bahçesini','Parkı','Okulu']]]},
  {id:'s8',t:'Restoranda',e:'🍽️',L:[['Waiter','What would you like?','Ne arzu edersiniz?'],['Can','I would like a pizza, please.','Bir pizza istiyorum lütfen.'],['Waiter','Would you like a drink?','İçecek ister misiniz?'],['Can','Yes, orange juice, please.','Evet, portakal suyu lütfen.'],['Waiter','Sure. It will be ready soon.','Tabii. Yakında hazır olur.']],
-  Q:[['Can ne yemek istiyor?','Pizza',['Pizza','Çorba','Makarna']],['Can ne içecek?','Portakal suyu',['Portakal suyu','Süt','Çay']]]}];
+  Q:[['Can ne yemek istiyor?','Pizza',['Pizza','Çorba','Makarna']],['Can ne içecek?','Portakal suyu',['Portakal suyu','Süt','Çay']]]},
+ {id:'s9',t:'Otobüs durağında',e:'🚌',L:[['Leo','Excuse me, where is the bus stop?','Affedersiniz, otobüs durağı nerede?'],['Nora','It is next to the bank.','Bankanın yanında.'],['Leo','Which bus goes to the airport?','Havalimanına hangi otobüs gidiyor?'],['Nora','Take bus number twelve.','On iki numaralı otobüse bin.'],['Leo','Thank you very much!','Çok teşekkür ederim!']],
+  Q:[['Durak nerede?','Bankanın yanında',['Bankanın yanında','Okulun önünde','Parkın arkasında']],['Leo nereye gidiyor?','Havalimanına',['Havalimanına','Okula','Pazara']]]},
+ {id:'s10',t:'Doğum günü',e:'🎂',L:[['Ayla','Today is my birthday!','Bugün benim doğum günüm!'],['Tom','Happy birthday, Ayla!','Doğum günün kutlu olsun Ayla!'],['Ayla','Thank you! Please have some cake.','Teşekkürler! Lütfen pasta ye.'],['Tom','I have a present for you.','Senin için bir hediyem var.'],['Ayla','Oh, I love it!','Oh, bayıldım!']],
+  Q:[['Bugün ne özel?','Ayla\'nın doğum günü',['Ayla\'nın doğum günü','Tom\'un doğum günü','Bayram']],['Tom ne getirdi?','Hediye',['Hediye','Pasta','Çiçek']]]},
+ {id:'s11',t:'Doktorda',e:'🩺',L:[['Doctor','What is the matter?','Sorun nedir?'],['Emre','I have a headache and a sore throat.','Başım ağrıyor ve boğazım ağrıyor.'],['Doctor','Do you have a fever?','Ateşin var mı?'],['Emre','No, I do not.','Hayır, yok.'],['Doctor','Drink water and rest, please.','Su iç ve dinlen lütfen.']],
+  Q:[['Emre\'nin neresi ağrıyor?','Baş ve boğaz',['Baş ve boğaz','Karın ve sırt','Diş ve kulak']],['Doktor ne öneriyor?','Su içmesini ve dinlenmesini',['Su içmesini ve dinlenmesini','Koşmasını','Okula gitmesini']]]},
+ {id:'s12',t:'Tatil planı',e:'🏖️',L:[['Dana','Where do you want to go this summer?','Bu yaz nereye gitmek istersin?'],['Kerem','I want to go to the sea.','Denize gitmek istiyorum.'],['Dana','Let us go by plane.','Uçakla gidelim.'],['Kerem','Great! I will pack my bag.','Harika! Çantamı hazırlarım.'],['Dana','We will swim every day.','Her gün yüzeceğiz.']],
+  Q:[['Kerem nereye gitmek istiyor?','Denize',['Denize','Dağa','Şehre']],['Nasıl gidecekler?','Uçakla',['Uçakla','Trenle','Otobüsle']]]},
+ {id:'s13',t:'Kütüphane',e:'📚',L:[['Ece','I want to borrow this book.','Bu kitabı ödünç almak istiyorum.'],['Librarian','Do you have a library card?','Kütüphane kartın var mı?'],['Ece','Yes, here it is.','Evet, işte.'],['Librarian','Please return it in two weeks.','Lütfen iki hafta içinde geri getir.'],['Ece','I will. Thank you!','Getireceğim. Teşekkürler!']],
+  Q:[['Ece ne yapmak istiyor?','Kitap ödünç almak',['Kitap ödünç almak','Kitap satmak','Kitap yazmak']],['Kitap ne zaman iade edilecek?','İki hafta içinde',['İki hafta içinde','Yarın','Bir ay sonra']]]},
+ {id:'s14',t:'Telefonda',e:'📱',L:[['Mert','Hello, can I speak to Selin?','Merhaba, Selin ile konuşabilir miyim?'],['Mom','She is not at home right now.','Şu an evde değil.'],['Mert','Can you give her a message?','Ona mesaj iletebilir misiniz?'],['Mom','Of course. What is it?','Tabii. Nedir?'],['Mert','Please tell her to call me back.','Lütfen beni geri aramasını söyleyin.']],
+  Q:[['Mert kiminle konuşmak istiyor?','Selin',['Selin','Anne','Öğretmen']],['Mert ne istiyor?','Selin\'in onu geri aramasını',['Selin\'in onu geri aramasını','Selin\'in eve gelmesini','Mesaj yazmasını']]]}];
 let SV=null;
 function storyCard(){
  const n=Object.keys(S.stories||{}).length;
@@ -839,8 +851,9 @@ function renderView(){
   });
   v.innerHTML=h;
  }else if(S.tab==='book'){
+  const tm=day(1),dN=dueWords().length,dT=WP.filter(w=>S.learned.includes(w.en)&&(S.box[w.en]||{}).d===tm).length,cT=[...COMMON],cK=cT.filter(w=>S.learned.includes(w)||WP.some(x=>x.en===w&&S.done.includes(x.s))).length;
   const bk=new Set(WP.filter(isKnown).map(w=>w.en)).size,bt=new Set(WP.map(w=>w.en)).size;
-  v.innerHTML=`<div class="pad"><h2>Kelime defteri</h2><div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${bt} kelimeden ${bk}'ini öğrendin</b><span style="color:var(--mute)">%${Math.round(bk/bt*100)}</span></div><div class="bar" style="height:10px;margin-top:8px"><i style="width:${bk/bt*100}%"></i></div></div><input id="bs" class="ti" placeholder="Ara (İngilizce ya da Türkçe)" value="${esc(BQ)}" aria-label="Kelime ara"><select id="bu" class="ti" aria-label="Ünite" style="margin-top:10px;padding:10px;font-size:15px"><option value="">Tüm üniteler</option>${ORDER.map(id=>{const u=ALL.find(x=>x.id===id);return `<option value="${id}"${BU===id?' selected':''}>${esc(u.icon||'')} ${esc(u.title)}</option>`}).join('')}</select><div class="fchips">${[['all','📚','Tümü'],['weak','⚠️','Zayıf'],['due','⏰','Tekrar']].map(([k,i,l])=>`<button class="fchip ${BF===k?'on':''}" data-bf="${k}"><span>${i}</span>${l}</button>`).join('')}</div><div class="card" id="bl"></div></div>`;
+  v.innerHTML=`<div class="pad"><h2>Kelime defteri</h2><div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${bt} kelimeden ${bk}'ini öğrendin</b><span style="color:var(--mute)">%${Math.round(bk/bt*100)}</span></div><div class="bar" style="height:10px;margin-top:8px"><i style="width:${bk/bt*100}%"></i></div><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mute)"><span>⏰ Bugün ${dN} · Yarın ${dT} tekrar</span><span>⭐ Sık kullanılan ${cK}/${cT.length}</span></div></div><input id="bs" class="ti" placeholder="Ara (İngilizce ya da Türkçe)" value="${esc(BQ)}" aria-label="Kelime ara"><select id="bu" class="ti" aria-label="Ünite" style="margin-top:10px;padding:10px;font-size:15px"><option value="">Tüm üniteler</option>${ORDER.map(id=>{const u=ALL.find(x=>x.id===id);return `<option value="${id}"${BU===id?' selected':''}>${esc(u.icon||'')} ${esc(u.title)}</option>`}).join('')}</select><div class="fchips">${[['all','📚','Tümü'],['weak','⚠️','Zayıf'],['due','⏰','Tekrar'],['top','⭐','Sık']].map(([k,i,l])=>`<button class="fchip ${BF===k?'on':''}" data-bf="${k}"><span>${i}</span>${l}</button>`).join('')}</div><div class="card" id="bl"></div></div>`;
   paintBook();
  }else if(S.tab==='rank'){
   v.innerHTML=lgView();
@@ -1275,6 +1288,7 @@ function cloze(s){
  const w=WP.find(x=>x.en===s.w),d=shuf(WP.filter(x=>x.k===w.k&&x.en!==w.en)).slice(0,3);
  return {t:'mc',w:w.en,sent:`${s.tr}<br><b style="color:var(--brand)">${s.blank}</b>`,q:'Boşluğu doldur',opts:shuf([w.en,...d.map(x=>x.en)]),ans:w.en};
 }
+const COMMON=new Set('day child school family student hand week company night water mother money right study eye job kind head house father game car team minute face office door health party morning teacher foot market light voice wife price son arm season player paper space center star table street phone practice doctor wall worker north computer tree hair window brother summer plant rule daughter sun bed dog cat bird fish apple bread milk egg rice tea sugar cheese cake bag bus train ticket airport hotel river sea mountain flower rain snow cold hot happy sad big small short old young beautiful easy fast slow dirty poor cheap expensive open close buy sell eat drink sleep walk run swim read write play help ask answer find wait'.split(' '));
 let PM='cards',BQ='',BF='all',BU='',BN=20;
 const isKnown=w=>S.learned.includes(w.en)||S.done.includes(w.s);
 const bookWords=()=>WP.filter(isKnown);
@@ -1288,6 +1302,7 @@ function paintBook(){
  list.sort((a,b)=>(isKnown(b)-isKnown(a))||(isKnown(a)?ix(b)-ix(a):0));
  if(BF==='weak')list=list.filter(w=>S.weak.includes(w.en));
  if(BF==='due')list=list.filter(w=>due.has(w.en));
+ if(BF==='top')list=list.filter(w=>COMMON.has(w.en));
  if(q)list=list.filter(w=>fold(w.en).includes(q)||fold(w.tr).includes(q));
  if(!list.length){el.innerHTML='<p style="color:var(--mute);text-align:center;padding:14px">Bu filtreyle kelime bulunamadı.</p>';return}
  el.innerHTML=`<div style="color:var(--mute);font-size:13px;margin-bottom:4px">${list.length} kelime</div>`+list.slice(0,BN).map(w=>{
