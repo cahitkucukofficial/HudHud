@@ -63,7 +63,8 @@ main{flex:1;overflow-y:auto;padding-bottom:16px}
 h2{font-size:22px;font-weight:900;margin-bottom:12px}
 .row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:2px solid var(--line)}
 .row:last-child{border:0}
-.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.avb{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid transparent;transition:.15s}.avt{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.avt small{font-size:12px;font-weight:800;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avt.on small{color:var(--brand)}.avt.on .avb{border-color:var(--brand);box-shadow:0 3px 0 var(--brand-d)}.avt:active .avb{transform:scale(.94)}
+.mic{width:96px;height:96px;border-radius:50%;background:var(--brand);color:#fff;font-size:40px;display:grid;place-items:center;box-shadow:0 6px 0 var(--brand-d);transition:transform .1s}.mic:active{transform:translateY(3px);box-shadow:0 3px 0 var(--brand-d)}.mic.rec{background:#E04B4B;box-shadow:0 6px 0 #A83232;animation:pulse 1s ease-in-out infinite}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}.avb{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid transparent;transition:.15s}.avt{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.avt small{font-size:12px;font-weight:800;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avt.on small{color:var(--brand)}.avt.on .avb{border-color:var(--brand);box-shadow:0 3px 0 var(--brand-d)}.avt:active .avb{transform:scale(.94)}.avb{position:relative}.avt.lock .avb svg{filter:grayscale(1);opacity:.45}.avt.lock small{color:var(--mute)}.avt em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--mute);text-align:center;line-height:1.15}.avlk{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:22px}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:900}
 .lbr .x{font-weight:800;color:var(--brand)}.lbr:nth-child(1)>b{color:#FFC233}.lbr:nth-child(2)>b{color:#C5CEDB}.lbr:nth-child(3)>b{color:#E8935A}.lbr:nth-child(-n+3) .av{background:rgba(255,194,51,.22)}.lbr.me{background:linear-gradient(135deg,#2E9E6B,#3DB27C)!important;color:#fff;box-shadow:0 4px 0 #1F7A50}.lbr.me .x{color:#fff}.lbr.me .av{background:rgba(255,255,255,.28);color:#fff}.row.me{background:var(--good-bg);border-radius:12px;border-bottom:0;padding-inline:10px;margin-inline:-10px}
 .row .n{flex:1}.row .x{color:var(--mute)}
@@ -785,7 +786,12 @@ function dayCheck(){
  if(!S.lastActive)S.lastActive=t;
  const gap=Math.round((new Date(t)-new Date(S.lastActive))/864e5);
  let msg='';
- if(gap>1&&S.streak>0){const miss=gap-1;if((S.freezes||0)>=miss){S.freezes-=miss;S.lastActive=day(-1);msg='Seri dondurucu '+miss+' günü kurtardı ❄️'}else{S.streak=0;msg='Bir gün kaçırdın, seri sıfırlandı'}}
+ if(gap>1&&S.streak>0){
+  let miss=0;for(let k=1;k<gap;k++){const d=new Date(S.lastActive+'T12:00:00');d.setDate(d.getDate()+k);const ds=d.toLocaleDateString('sv');if(!(S.vac&&S.vac.s&&ds>=S.vac.s&&ds<=S.vac.e))miss++}
+  if(miss===0){S.lastActive=day(-1);msg='Tatil modu serini korudu 🏖️'}
+  else if((S.freezes||0)>=miss){S.freezes-=miss;S.lastActive=day(-1);msg='Seri dondurucu '+miss+' günü kurtardı ❄️'}
+  else{if(S.streak>=3){S.lost={n:S.streak,exp:day(2)};msg='Serin bozuldu. Bugün 3 ders bitirirsen geri gelir 🔥'}else msg='Bir gün kaçırdın, seri sıfırlandı';S.streak=0}
+ }
  S.day=td;S.todayXp=0;S.today=false;S.wToday=0;if(msg)S.note=msg;
 }
 dayCheck();
@@ -809,9 +815,9 @@ function renderTabs(){
 function renderView(){
  const v=$('#view');
  if(S.tab==='learn'){
-  let idx=0,h=`<div class="pad" style="padding-bottom:0"><div class="card mas" style="color:var(--brand)">${bird(52,'happy',4)}<div style="color:var(--ink);font-size:16px;flex:1">${S.today?'Bugünkü dersi bitirdin, serin devam ediyor!':'Merhaba'+(S.name?' '+esc(S.name):'')+'! Serini korumak için bugün bir ders yap.'}<div class="bar" style="height:10px;margin-top:8px"><i style="width:${Math.min(100,S.todayXp/S.goal*100)}%"></i></div><small style="color:var(--mute);font-size:12px">Günlük hedef ${S.todayXp}/${S.goal} XP</small><div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;flex-wrap:wrap"><span style="white-space:nowrap">❄️ ${S.freezes||0} seri dondurucu</span><button class="fchip" style="white-space:nowrap" data-act="buyfreeze">Al · 50 XP</button></div></div></div>
+  let idx=0,h=`<div class="pad" style="padding-bottom:0">${revCard()}<div class="card mas" style="color:var(--brand)">${bird(52,'happy',4)}<div style="color:var(--ink);font-size:16px;flex:1">${S.today?'Bugünkü dersi bitirdin, serin devam ediyor!':'Merhaba'+(S.name?' '+esc(S.name):'')+'! Serini korumak için bugün bir ders yap.'}<div class="bar" style="height:10px;margin-top:8px"><i style="width:${Math.min(100,S.todayXp/S.goal*100)}%"></i></div><small style="color:var(--mute);font-size:12px">Günlük hedef ${S.todayXp}/${S.goal} XP</small><div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;flex-wrap:wrap"><span style="white-space:nowrap">❄️ ${S.freezes||0} seri dondurucu</span><button class="fchip" style="white-space:nowrap" data-act="buyfreeze">Al · 50 XP</button></div></div></div>
   <div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Günlük kelime hedefi</b><span style="color:var(--mute)">${S.wToday}/${S.wGoal}</span></div><div class="bar" style="height:10px;margin:8px 0 12px"><i style="width:${Math.min(100,S.wToday/S.wGoal*100)}%"></i></div><div class="grid2" style="margin-top:0;grid-auto-rows:1fr;align-items:stretch"><button class="btn" style="padding:10px;font-size:14px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border-bottom-width:4px;box-sizing:border-box" data-act="cards">Kelime kartları</button><button class="btn ghost" style="padding:10px;font-size:14px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border-bottom-width:4px;box-sizing:border-box" data-act="sents">Cümle pratiği</button></div><small style="color:var(--mute);font-size:12px;display:block;margin-top:8px">${S.learned.length} kelime öğrendin</small></div>
-  <button class="card" data-lesson="practice" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🔁</span><span><b>Kelime tekrarı</b><br><small style="color:var(--mute);font-size:13px">${dueWords().length?dueWords().length+' kelime tekrar zamanı':S.weak.length?S.weak.length+' zayıf kelime':'Öğrendiklerini pekiştir'}</small></span></button>${questCard()}${storyCard()}</div>`;
+  <button class="card" data-lesson="practice" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🔁</span><span><b>Kelime tekrarı</b><br><small style="color:var(--mute);font-size:13px">${dueWords().length?dueWords().length+' kelime tekrar zamanı':S.weak.length?S.weak.length+' zayıf kelime':'Öğrendiklerini pekiştir'}</small></span></button>${spCards()}${questCard()}${storyCard()}</div>`;
   h+=`<button class="opt" data-act="levels" style="margin:10px 16px 0;width:calc(100% - 32px)"><span style="font-size:26px">🎓</span><span style="flex:1">Seviyeler<br><small style="color:var(--mute);font-size:12px">Pre A1 → A2 · her seviyenin açıklaması</small></span></button>`;
   S.sopen=S.sopen||{};const curU=UNITS.findIndex((u,ui)=>u.ls.some((l,k)=>!S.done.includes(l.id)&&unlocked(UNITS.slice(0,ui).reduce((n,x)=>n+x.ls.length,0)+k)));
   {const nO=UNITS.filter(u=>S.sopen[u.ls[0].id]).length;h+=`<div class="sbar"><button class="btn ghost${nO===UNITS.length?' on':''}" data-act="secall">Tümünü aç</button><button class="btn ghost${nO===0?' on':''}" data-act="secnone">Tümünü kapat</button></div>`}
@@ -844,11 +850,12 @@ function renderView(){
  }else{
   v.innerHTML=`<div class="pad"><h2>Profil</h2><div class="card" style="display:flex;gap:14px;align-items:center;color:var(--brand)"><button data-act="pickphoto" aria-label="Fotoğraf seç" style="width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:${!S.photo&&S.av!=null&&AVS[S.av]?AVS[S.av].bg:'var(--line)'};flex:none">${S.photo?`<img src="${S.photo}" alt="Profil fotoğrafı" style="width:100%;height:100%;object-fit:cover">`:S.av!=null&&AVS[S.av]?avSvg(S.av,58):bird(56,'ok',2)}</button>
   <div style="flex:1;color:var(--ink)"><input id="pn" class="ti" maxlength="20" value="${esc(S.name)}" placeholder="Adını yaz" aria-label="Adın" style="padding:10px;font-size:18px"><div style="display:flex;gap:14px;margin-top:6px;font-size:13px"><button data-act="pickphoto" style="color:var(--brand)">${S.photo?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${S.photo?'<button data-act="rmphoto" style="color:var(--mute)">Kaldır</button>':''}</div></div></div><input type="file" id="pf" accept="image/*" hidden>
-  <div class="card"><div style="font-size:13px;color:var(--mute);margin-bottom:10px">Hazır avatar seç</div><div class="avg">${AVS.map((a,i)=>`<button class="avt${!S.photo&&S.av===i?' on':''}" data-act="setav" data-av="${i}" aria-label="${a.n}"><span class="avb" style="background:${a.bg}">${avSvg(i,44)}</span><small>${a.n}</small></button>`).join('')}</div></div>
+  <div class="card"><div style="font-size:13px;color:var(--mute);margin-bottom:10px">Hazır avatar seç · ${AVS.filter((a,i)=>avOpen(i)).length}/${AVS.length} açık</div><div class="avg">${AVS.map((a,i)=>{const op=avOpen(i);return `<button class="avt${op?'':' lock'}${op&&!S.photo&&S.av===i?' on':''}" data-act="setav" data-av="${i}" aria-label="${a.n}"><span class="avb" style="background:${a.bg}">${avSvg(i,44)}${op?'':'<i class="avlk">🔒</i>'}</span><small>${a.n}</small>${op?'':`<em>${AV_RULES[i].t}</em>`}</button>`}).join('')}</div></div>
   <div class="card"><div style="font-size:13px;color:var(--mute);margin-bottom:4px">Şehir</div><input id="pc" class="ti" maxlength="30" value="${esc(S.city||'')}" placeholder="Örn. İstanbul" aria-label="Şehir" style="padding:10px;font-size:16px"><div style="font-size:13px;color:var(--mute);margin:12px 0 4px">Hakkımda</div><textarea id="pb" class="ti" maxlength="140" rows="3" placeholder="Neden İngilizce öğreniyorsun? (en fazla 140 karakter)" aria-label="Hakkımda" style="padding:10px;font-size:16px;resize:none;width:100%;box-sizing:border-box">${esc(S.bio||'')}</textarea></div>
   <button class="btn" id="psave" data-act="saveprof" style="margin-top:10px">Kaydet</button>
   <div class="grid2"><div class="tile"><small>Günlük seri</small><b>${S.streak}</b></div><div class="tile"><small>Toplam XP</small><b>${S.xp}</b></div>
   <div class="tile"><small>Biten ders</small><b>${S.done.length}/${ALL.length}</b></div><div class="tile"><small>Kalp</small><b>${S.hearts}/5</b></div><div class="tile"><small>Taç</small><b>${crownsTotal()}/${ALL.length*3}</b></div><div class="tile"><small>Öğrenilen kelime</small><b>${S.learned.length}</b></div></div>
+  <h2 style="margin-top:18px;font-size:18px">Seri koruması</h2>${vacCard()}
   <h2 style="margin-top:18px;font-size:18px">Son 7 gün</h2><div class="card">${weekCard()}</div>
   <h2 style="margin-top:18px;font-size:18px">Rozetler</h2><div class="grid3">${badges().map(b=>`<div class="tile bdg ${b.ok?'':'off'}"><span>${b.icon}</span><small>${b.name}</small></div>`).join('')}</div>
   <h2 style="margin-top:18px;font-size:18px">Seslendirme</h2><div class="card"><div style="display:flex;gap:10px"><button class="btn ${S.voice==='m'?'ghost':''}" style="padding:10px" data-voice="f">👩 Kadın</button><button class="btn ${S.voice==='m'?'':'ghost'}" style="padding:10px" data-voice="m">👨 Erkek</button></div><button class="btn ghost" style="padding:10px;margin-top:10px;width:100%" data-say="Hello! Nice to meet you. How are you today?">🔊 Sesi dene</button></div>
@@ -865,7 +872,7 @@ function renderView(){
   <button class="btn ghost" style="margin-top:16px" data-act="free">${S.free?'Dersleri tekrar kilitle':'Tüm dersleri aç'}</button>${NATIVE?'':'<button class="btn ghost" style="margin-top:10px" data-act="update">Güncellemeyi kontrol et</button>'}<button class="btn ghost" style="margin-top:10px" data-act="level">Seviyeyi değiştir</button><button class="btn ghost" style="margin-top:10px" data-act="reset">İlerlemeyi sıfırla</button><button class="btn ghost" style="margin-top:10px" data-act="about">Hakkında ve uyarılar</button><div style="margin-top:26px;padding-top:16px;border-top:2px solid var(--line);position:relative;text-align:center;color:var(--mute);font-size:12px;line-height:1.5"><span style="position:absolute;right:0;top:12px;font-size:11px">v${VER}</span><div style="display:inline-block;color:var(--brand)">${bird(44,'happy',4)}</div><div style="font-weight:900;color:var(--ink);font-size:14px;margin-top:2px">Hudhud Apps</div><div>Telif hakkı CK © 2026 Tüm hakları saklıdır.</div><div>Hudhud Apps. Ahmet Rauf Küçük</div></div></div>`;
  }
 }
-function render(){dayCheck();renderTop();renderTabs();renderView()}
+function render(){dayCheck();unlockCheck();renderTop();renderTabs();renderView()}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#app').appendChild(t);setTimeout(()=>t.remove(),1800)}
 
 /* ---------- ders ---------- */
@@ -910,7 +917,115 @@ function openLesson(id){
  $('#lesson').classList.add('on');showQ();
 }
 let HT=0;function hideLesson(){const l=$('#lesson'),t=++HT;l.classList.add('out');setTimeout(()=>{if(t===HT){l.classList.remove('on','out');l.style.cssText=''}},400)}
-function closeLesson(){L=null;W=null;hideLesson();render()}
+
+/* ---------- seri tatili, geri alma ---------- */
+function revCheck(){
+ const r=S.lost;if(!r)return false;
+ if(day(0)>r.exp){S.lost=null;return false}
+ const e=S.log[day(0)]||{};
+ if((e.l||0)>=3){S.streak=Math.max(S.streak,r.n);S.lost=null;S.today=true;S.lastActive=day(0);setTimeout(()=>toast('🔥 Serin geri geldi: '+S.streak+' gün'),300);return true}
+ return false}
+function revCard(){
+ const r=S.lost;if(!r)return '';if(day(0)>r.exp){S.lost=null;return ''}
+ const n=Math.min(3,(S.log[day(0)]||{}).l||0);
+ return `<div class="card" style="margin-bottom:10px;border-color:#F5A524"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🔥</span><span style="flex:1"><b>Serini geri al</b><br><small style="color:var(--mute);font-size:13px">${r.n} günlük serin bozuldu. Bugün 3 ders bitir, geri gelsin.</small></span><b style="color:var(--brand)">${n}/3</b></div><div class="bar" style="height:10px;margin-top:10px"><i style="width:${n/3*100}%"></i></div></div>`}
+function vacCard(){
+ const v=S.vac,t=day(0),on=!!(v&&v.s&&v.e>=t&&v.s<=t);
+ const diff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+ let body;
+ if(on){const left=diff(t,v.e)+1;body=`<div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🏖️</span><span style="flex:1"><b>Tatil modu açık</b><br><small style="color:var(--mute);font-size:13px">${left} gün daha · bu sürede serin korunur</small></span></div><button class="btn ghost" style="margin-top:12px;padding:10px;font-size:14px" data-act="vacend">Tatili bitir</button>`}
+ else{const wait=v&&v.s?14-diff(v.s,t):0;
+  body=`<div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🏖️</span><span style="flex:1"><b>Tatil modu</b><br><small style="color:var(--mute);font-size:13px">Yola mı çıkıyorsun? Seri korunsun. ${wait>0?`Bir sonraki tatil ${wait} gün sonra açılır.`:'14 günde bir kullanılabilir.'}</small></span></div>${wait>0?'':'<div style="display:flex;gap:8px;margin-top:12px">'+[3,5,7].map(n=>`<button class="fchip" style="flex:1" data-act="vacstart" data-n="${n}">${n} gün</button>`).join('')+'</div>'}`}
+ return `<div class="card">${body}</div>`}
+const AV_RULES=[null,
+ {t:'3 ders bitir',f:()=>S.done.length>=3},
+ {t:'3 günlük seri',f:()=>(S.best||0)>=3},
+ {t:'3 kez doğru söyle',f:()=>(S.spk||0)>=3},
+ {t:'7 günlük seri',f:()=>(S.best||0)>=7},
+ {t:'İlk tacını kazan',f:()=>crownsTotal()>=1},
+ {t:'14 günlük seri',f:()=>(S.best||0)>=14},
+ {t:'50 kelime öğren',f:()=>S.learned.length>=50},
+ {t:'Günlük hedefi 3 kez bitir',f:()=>(S.hits||0)>=3},
+ {t:'20 ders bitir',f:()=>S.done.length>=20},
+ {t:'3 kusursuz ders',f:()=>(S.perf||0)>=3},
+ {t:'Tatil modunu dene',f:()=>(S.vacUsed||0)>=1}];
+const avOpen=i=>i===0||(Array.isArray(S.avu)&&S.avu.includes(i));
+function unlockCheck(){
+ S.best=Math.max(S.best||0,S.streak);
+ const first=!Array.isArray(S.avu);if(first)S.avu=[0];let ch=first;
+ AV_RULES.forEach((r,i)=>{if(r&&!S.avu.includes(i)&&r.f()){S.avu.push(i);ch=true;if(!first)setTimeout(()=>toast('🎉 Yeni avatar: '+AVS[i].n),500)}});
+ if(ch)save()}
+function closeLesson(){L=null;W=null;SP=null;spStop();hideLesson();render()}
+
+/* ---------- konuşma pratiği ---------- */
+const SP_SETS={
+ mix:{t:'Karışık',ic:'🎲'},
+ th:{t:'"th" sesi',ic:'👅',tip:'Dilini dişlerinin arasına koy, nefesle çıkar.',items:[['think','düşünmek'],['thank you','teşekkür ederim'],['three','üç'],['this','bu'],['that','şu'],['mother','anne'],['weather','hava durumu'],['birthday','doğum günü']]},
+ wv:{t:'"w" ve "v"',ic:'🍷',tip:'"w" için dudaklar yuvarlak; "v" için üst dişler alt dudağa değer.',items:[['very','çok'],['west','batı'],['vest','yelek'],['wine','şarap'],['vine','asma'],['water','su'],['voice','ses'],['wet','ıslak']]},
+ ii:{t:'Kısa ve uzun "i"',ic:'🐑',tip:'Kısa "i" hızlı ve gevşek, uzun "i" biraz uzatılır.',items:[['ship','gemi'],['sheep','koyun'],['bit','parça'],['beat','vurmak'],['live','yaşamak'],['leave','ayrılmak'],['sit','oturmak'],['seat','koltuk']]},
+ ng:{t:'"ng" sesi',ic:'🔔',tip:'Sondaki "g" ayrıca duyulmaz; ses genizden gelir.',items:[['sing','şarkı söylemek'],['long','uzun'],['morning','sabah'],['thing','şey'],['song','şarkı'],['king','kral'],['evening','akşam'],['spring','ilkbahar']]}
+};
+let SP=null,spRec=null;
+const spNative=()=>NP('SpeechRecognition');
+const spWeb=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+const spOK=()=>!!(spNative()||spWeb());
+function spNorm(x){return String(x||'').toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
+function spLev(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function spScore(target,heard){
+ const tw=spNorm(target).split(' ').filter(Boolean),hw=spNorm(heard).split(' ').filter(Boolean);if(!tw.length||!hw.length)return 0;
+ let sum=0;tw.forEach(w=>{let b=0;hw.forEach(x=>{b=Math.max(b,1-spLev(w,x)/Math.max(w.length,x.length))});sum+=b>=.8?1:b>=.6?.4:0});return sum/tw.length}
+function spBest(target,alts){let b=0,h='';(alts||[]).forEach(a=>{const sc=spScore(target,a);if(sc>b||!h){b=Math.max(b,sc);if(sc>=b)h=a}});return {sc:b,heard:h}}
+function spCards(){
+ const chips=Object.keys(SP_SETS).map(k=>`<button class="fchip" style="padding:10px 12px;white-space:nowrap" data-act="spopen" data-set="${k}">${SP_SETS[k].ic} ${SP_SETS[k].t}</button>`).join('');
+ return `<div class="card" style="margin-top:10px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🎤</span><span style="flex:1"><b>Konuşma pratiği</b><br><small style="color:var(--mute);font-size:13px">Söyle, uygulama dinlesin · her doğruya +3 XP</small></span></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${chips}</div></div>`}
+function openSpeak(set){
+ if(!spOK()){toast('Bu cihazda konuşma tanıma yok');return}
+ let items;
+ if(set==='mix'){const ss=ALL.flatMap(l=>l.sents||[]);items=shuf(ss).slice(0,5).map(x=>[x.en,x.tr])}
+ else items=shuf(SP_SETS[set].items).slice(0,6);
+ SP={set,items,i:0,got:0,tries:0,st:'ask',heard:''};
+ $('#lesson').classList.add('on');paintSpeak();
+}
+function paintSpeak(){
+ if(!SP)return;if(SP.i>=SP.items.length)return finishSpeak();
+ const it=SP.items[SP.i],set=SP_SETS[SP.set],rec=SP.st==='rec',ok=SP.st==='ok',bad=SP.st==='bad';
+ const fb=ok?`<div class="card" style="background:color-mix(in srgb,var(--good) 18%,var(--card));border-color:var(--good);text-align:center;font-weight:900;font-size:18px">Harika! 🎉 <small style="display:block;font-weight:700;color:var(--mute)">Duyduğum: ${esc(SP.heard)}</small></div>`
+  :bad?`<div class="card" style="background:color-mix(in srgb,#E04B4B 12%,var(--card));border-color:#E04B4B;text-align:center;font-weight:900">${SP.heard?`Şunu duydum: “${esc(SP.heard)}”`:'Seni duyamadım'}<small style="display:block;font-weight:700;color:var(--mute)">Dinle ve bir daha dene</small></div>`
+  :`<div style="text-align:center;color:var(--mute);font-size:14px;min-height:20px">${rec?'Dinliyorum… şimdi söyle':'Mikrofona dokun ve yüksek sesle söyle'}</div>`;
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="spquit" aria-label="Çık">✕</button><div class="bar"><i style="width:${SP.i/SP.items.length*100}%"></i></div><span class="stat xp">${BOLT}${SP.got*3}</span></div>
+ <div class="lb"><div class="q">Şunu söyle</div>
+ <div class="card" style="text-align:center;padding:24px 16px"><div style="font-size:${it[0].length>14?'26':'38'}px;font-weight:900;line-height:1.2">${esc(it[0])}</div><div style="font-size:18px;font-weight:800;margin-top:8px;color:var(--brand)">${esc(it[1])}</div>${set.tip?`<div style="font-size:13px;font-weight:700;color:var(--mute);margin-top:10px">💡 ${set.tip}</div>`:''}</div>
+ <div style="display:flex;justify-content:center;gap:18px;align-items:center;margin:6px 0"><button class="say" data-say="${esc(it[0])}" aria-label="Dinle">🔊</button><button class="mic${rec?' rec':''}" data-act="spmic" aria-label="Konuş">🎤</button></div>${fb}</div>
+ <div class="lf">${ok?'<button class="btn good" data-act="spnext">Devam</button>':`<button class="btn ghost" data-act="spskip">Atla</button>`}</div>`;
+}
+function spStop(){try{const n=spNative();if(n&&n.stop)n.stop()}catch(e){}try{if(spRec)spRec.abort()}catch(e){}spRec=null}
+function spListen(done){
+ let fin=false;const end=a=>{if(fin)return;fin=true;done(a||[])};
+ const n=spNative();
+ if(n){(async()=>{try{const p=await n.requestPermissions();if(p&&p.speechRecognition&&p.speechRecognition!=='granted'){toast('Mikrofon veya konuşma izni gerekli');return end([])}
+   const r=await n.start({language:'en-US',maxResults:5,partialResults:false,popup:false});end((r&&r.matches)||[])}catch(e){end([])}})();return}
+ const R=spWeb();if(!R)return end([]);
+ try{const r=new R();spRec=r;r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;r.continuous=false;let alts=[];
+  r.onresult=e=>{try{alts=[...e.results[0]].map(x=>x.transcript)}catch(_){}};
+  r.onerror=e=>{if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'))toast('Mikrofon izni gerekli');end(alts)};r.onend=()=>end(alts);r.start()}catch(e){end([])}
+}
+function spMic(){
+ if(!SP||SP.st==='rec')return;
+ const it=SP.items[SP.i];SP.st='rec';paintSpeak();
+ spListen(alts=>{if(!SP)return;const b=spBest(it[0],alts);SP.heard=b.heard;
+  if(b.sc>=.8){SP.st='ok';SP.got++;sfx('ok')}else{SP.st='bad';SP.tries++;sfx('no')}paintSpeak()});
+}
+function finishSpeak(){
+ const g=SP.got,tot=SP.items.length,earn=g*3+(g===tot?5:0),gem=g===tot?2:0;
+ sfx('win');logAdd({xp:earn});S.xp+=earn;S.todayXp+=earn;S.gems=(S.gems||0)+gem;S.spk=(S.spk||0)+g;
+ let bump=false;if(g>0&&!S.today){S.today=true;S.streak++;bump=true;S.lastActive=day(0)}
+ if(g>0)S.lastActive=day(0);save();
+ $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,g?'happy':'ok',3)}</div><h1>${g===tot?'Mükemmel telaffuz!':g?'Güzel iş!':'Biraz daha pratik'}</h1><p>${g}/${tot} doğru${bump?` · seri ${S.streak} gün`:''}</p>
+ <div class="res"><div class="tile"><small>Kazanılan XP</small><b style="color:var(--brand)">+${earn}</b></div><div class="tile"><small>${gem?'Elmas':'Doğru'}</small><b style="color:var(--good)">${gem?'+'+gem+' 💎':g+'/'+tot}</b></div></div>
+ <div class="lf"><button class="btn good" data-act="spquit2">Devam</button></div></div>`;
+ SP=null;
+}
+
 function head(){
  return `<div class="lh"><button class="x-btn" data-act="quit" aria-label="Dersten çık">✕</button><div class="bar"><i style="width:${L.ok/L.total*100}%"></i></div>${L.lv?`<span class="lvl">Seviye ${L.lv}</span>`:''}<span class="stat heart">${HEART}${S.hearts}</span></div>`;
 }
@@ -1024,7 +1139,7 @@ function finish(){
  S.xp+=earn;S.todayXp+=earn;logAdd({xp:earn,l:1,c:L.first,n:L.total});if(L.first===L.total)logAdd({p:1});if(L.l.id==='practice')logAdd({r:1});if(L.l.id==='sentences')logAdd({q:1});if(L.l.id==='story')logAdd({s:1});monState().l++;if(L.l.id==='story'&&L.sid){S.stories=S.stories||{};S.stories[L.sid]=1}if(first)S.done.push(L.l.id);
  const hit=pre<S.goal&&S.todayXp>=S.goal;
  let bump=false;if(!S.today){S.today=true;S.streak++;bump=true}
- S.lastActive=day(0);
+ S.lastActive=day(0);revCheck();
  let crown=0;
  if(L.lv){const c0=S.crowns[L.l.id]||0,pass=L.first/L.total>=0.7;if(pass&&L.lv===c0+1&&c0<3){S.crowns[L.l.id]=c0+1;crown=1;S.gems=(S.gems||0)+5}else if(!pass&&c0<3)crown=-1}
  S.n=(S.n||0)+1;if(L.first===L.total)S.perf=(S.perf||0)+1;if(L.l.id==='practice')S.prac=(S.prac||0)+1;if(hit)S.hits=(S.hits||0)+1;
@@ -1146,8 +1261,15 @@ document.addEventListener('click',e=>{
   const n=g('pn'),c=g('pc'),b=g('pb');if(n!==null)S.name=n;if(c!==null)S.city=c;if(b!==null)S.bio=b;save();
   const bt=document.getElementById('psave');if(bt){bt.textContent='Kaydedildi ✓';setTimeout(()=>{const x=document.getElementById('psave');if(x)x.textContent='Kaydet'},1600)}return}
  if(d.act==='pickphoto'){const f=document.getElementById('pf');if(f)f.click();return}
- if(d.act==='setav'){S.av=+d.av;S.photo='';save();render();return}
+ if(d.act==='setav'){const i=+d.av;if(!avOpen(i)){toast('🔒 '+AV_RULES[i].t);return}S.av=i;S.photo='';save();render();return}
+ if(d.act==='vacstart'){const n=+d.n;S.vac={s:day(0),e:day(n-1)};S.vacUsed=(S.vacUsed||0)+1;save();toast('🏖️ Tatil modu açıldı: '+n+' gün');render();return}
+ if(d.act==='vacend'){if(S.vac)S.vac.e=day(-1);save();toast('Tatil bitti, dönüşün hayırlı olsun!');render();return}
  if(d.act==='rmphoto'){S.photo='';save();render();return}
+ if(d.act==='spopen'){openSpeak(d.set);return}
+ if(d.act==='spmic'){spMic();return}
+ if(d.act==='spskip'){if(SP){spStop();SP.i++;SP.st='ask';SP.heard='';SP.tries=0;paintSpeak()}return}
+ if(d.act==='spnext'){if(SP){SP.i++;SP.st='ask';SP.heard='';SP.tries=0;paintSpeak()}return}
+ if(d.act==='spquit'||d.act==='spquit2'){closeLesson();return}
  if(d.act==='cards'){openPicker('cards');return}
  if(d.act==='sents'){openPicker('sents');return}
  if(d.sec){PM==='cards'?openCards(d.sec):openSents(d.sec);return}
