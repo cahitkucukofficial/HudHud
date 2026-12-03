@@ -662,7 +662,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.0.3';
+const VER='1.0.4';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -1211,9 +1211,7 @@ function paintSpeak(){
 function spStop(){try{const n=spNative();if(n&&n.stop)n.stop()}catch(e){}try{if(spRec)spRec.abort()}catch(e){}spRec=null}
 function spListen(done){
  let fin=false;const end=a=>{if(fin)return;fin=true;done(a||[])};
- const n=spNative();
- if(n){(async()=>{try{const p=await n.requestPermissions();if(p&&p.speechRecognition&&p.speechRecognition!=='granted'){toast('Mikrofon veya konuşma izni gerekli');return end([])}
-   const r=await n.start({language:'en-US',maxResults:5,partialResults:false,popup:false});end((r&&r.matches)||[])}catch(e){end([])}})();return}
+ if(spNative()){nativeHear().then(m=>end(m)).catch(e=>{toast(String((e&&e.message)||e||'Mikrofon açılamadı').slice(0,90));end([])});return}
  const R=spWeb();if(!R)return end([]);
  try{const r=new R();spRec=r;r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;r.continuous=false;let alts=[];
   r.onresult=e=>{try{alts=[...e.results[0]].map(x=>x.transcript)}catch(_){}};
@@ -1301,17 +1299,29 @@ function resolve(good){
  if(bar)bar.style.width=L.ok/L.total*100+'%';if(hs)hs.innerHTML=HEART+S.hearts;
  paintFoot();
 }
+async function nativeHear(){
+ const n=NP('SpeechRecognition');if(!n)throw new Error('Konuşma tanıma eklentisi yok');
+ try{const av=await n.available();if(av&&av.available===false)throw new Error('Konuşma tanıma bu cihazda kullanılamıyor')}catch(e){if(/kullan/.test(e.message))throw e}
+ const pm=await n.requestPermissions();if(pm&&pm.speechRecognition&&pm.speechRecognition!=='granted')throw new Error('Mikrofon veya konuşma izni gerekli');
+ let last=[],t0=Date.now(),tl=0;
+ const h=await n.addListener('partialResults',d=>{const m=(d&&d.matches)||[];if(m.length){last=m;tl=Date.now()}});
+ try{
+  n.start({language:'en-US',maxResults:5,partialResults:true,popup:false}).catch(()=>{});
+  await new Promise(r=>{const iv=setInterval(()=>{const now=Date.now();if((tl&&now-tl>1500)||now-t0>7000){clearInterval(iv);r()}},200)});
+ }finally{try{await n.stop()}catch(e){}try{h&&h.remove&&h.remove()}catch(e){}}
+ return last;
+}
 async function listenNative(){
- const SR=NP('SpeechRecognition'),q=L.qs[L.i],b=$('#mic');if(!SR||L.state!=='ask')return;
- try{const pm=await SR.requestPermissions();if(pm.speechRecognition!=='granted'){toast('Mikrofon izni gerekli');return}
+ const q=L.qs[L.i],b=$('#mic');if(L.state!=='ask')return;
+ try{
   if(b)b.classList.add('rec');
-  const r=await SR.start({language:'en-US',maxResults:3,prompt:'',partialResults:false,popup:false});
+  const m=await nativeHear();
   if(b)b.classList.remove('rec');
   if(!L||L.state!=='ask'||L.qs[L.i]!==q)return;
-  const want=q.ans.toLowerCase(),m=(r&&r.matches)||[];
+  const want=q.ans.toLowerCase();
   if(!m.length){toast('Duyamadım, tekrar dene');return}
   resolve(m.some(a=>String(a).toLowerCase().includes(want)));
- }catch(e){if(b)b.classList.remove('rec');toast('Duyamadım, tekrar dene')}
+ }catch(e){if(b)b.classList.remove('rec');toast(String((e&&e.message)||e||'Mikrofon açılamadı').slice(0,90))}
 }
 function listenMic(){
  if(NATIVE){listenNative();return}
