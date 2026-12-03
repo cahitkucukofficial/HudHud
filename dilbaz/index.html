@@ -63,6 +63,7 @@ main{flex:1;overflow-y:auto;padding-bottom:16px}
 h2{font-size:22px;font-weight:900;margin-bottom:12px}
 .row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:2px solid var(--line)}
 .row:last-child{border:0}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.avb{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid transparent;transition:.15s}.avb.on{border-color:var(--brand);box-shadow:0 3px 0 var(--brand-d)}.avb:active{transform:scale(.94)}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:900}
 .lbr .x{font-weight:800;color:var(--brand)}.lbr:nth-child(1)>b{color:#FFC233}.lbr:nth-child(2)>b{color:#C5CEDB}.lbr:nth-child(3)>b{color:#E8935A}.lbr:nth-child(-n+3) .av{background:rgba(255,194,51,.22)}.lbr.me{background:linear-gradient(135deg,#2E9E6B,#3DB27C)!important;color:#fff;box-shadow:0 4px 0 #1F7A50}.lbr.me .x{color:#fff}.lbr.me .av{background:rgba(255,255,255,.28);color:#fff}.row.me{background:var(--good-bg);border-radius:12px;border-bottom:0;padding-inline:10px;margin-inline:-10px}
 .row .n{flex:1}.row .x{color:var(--mute)}
@@ -231,6 +232,22 @@ html,body,button,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}
 <script>
 function eA(e){let h=0;for(const c of String(e||''))h+=c.codePointAt(0);return 'ea'+(h%5+1)}
 function bird(z=30,m='ok',a=0){return `<svg class="bh${a?' bh'+a:''}" width="${z}" height="${z}" viewBox="0 0 32 32" aria-hidden="true" style="overflow:visible"><g class="bb"><path class="bcr" d="M10 9l2-6 3 5 3-5 2 6z" fill="#F5A524"/><circle cx="16" cy="19" r="11" fill="currentColor"/><g class="bey"><circle cx="12.5" cy="17" r="3" fill="#fff"/><circle class="bpu" cx="12.5" cy="17" r="1.4" fill="#18212F"/></g>${m==='sad'?'<path d="M9 13l6 1.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M12.5 21v3" stroke="#9CC8FF" stroke-width="1.6" stroke-linecap="round"/>':m==='happy'?'<path d="M9 13.5q3.5-2.5 7 0" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/>':''}<path class="bbk" d="${m==='sad'?'M20 20l8 2-8 2z':'M20 18l8 3-8 3z'}" fill="#F5A524"/></g></svg>`}
+
+const AVS=[
+ {n:'Klasik',c:'#2F6BFF',bg:'#DCE7FF',a:1,x:''},
+ {n:'Mezun',c:'#2F6BFF',bg:'#E3E8F5',a:3,nc:1,x:'<path d="M5 10.5l11-5.5 11 5.5-11 5.5z" fill="#18212F"/><path d="M10.5 13.5v4.5q5.5 3 11 0v-4.5" fill="#2B3547"/><path d="M25 11.5v6" stroke="#FFC233" stroke-width="1.3" stroke-linecap="round"/><circle cx="25" cy="18" r="1.2" fill="#FFC233"/>'},
+ {n:'Havalı',c:'#FF8A3D',bg:'#FFE8D6',a:2,x:'<path d="M6.5 15.2h13.5v3.3q0 3-3 3h-7.5q-3 0-3-3z" fill="#18212F"/><path d="M9 16.8h4.5" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/><path d="M6.5 16L4 14.5" stroke="#18212F" stroke-width="1.4" stroke-linecap="round"/>'},
+ {n:'Müzikçi',c:'#2E9E6B',bg:'#D9F3E6',a:2,x:'<path d="M6.5 18C4.5 5 23 3.5 25 15" fill="none" stroke="#18212F" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="15.5" width="5.5" height="9" rx="2.7" fill="#FF4D6D"/><circle cx="25" cy="16.5" r="2.2" fill="#FF4D6D"/>'},
+ {n:'Fiyonklu',c:'#FF6FA5',bg:'#FFE0EC',a:4,x:'<path d="M12 7.5L6 4v7zM12 7.5L18 4v7z" fill="#FFD23F"/><circle cx="12" cy="7.5" r="1.8" fill="#F59E0B"/>'},
+ {n:'Kral',c:'#8B5CF6',bg:'#EBE2FF',a:1,nc:1,x:'<path d="M8.5 10l1.2-7 4.3 3.8L16 1.5l2 5.3 4.3-3.8 1.2 7z" fill="#FFC233" stroke="#E09A00" stroke-width=".8" stroke-linejoin="round"/><circle cx="16" cy="7.6" r="1" fill="#F43F5E"/>'},
+ {n:'Atkılı',c:'#14B8D4',bg:'#D6F4FA',a:2,x:'<path d="M5.8 25.5q10.5 5.2 20.2-1.3l-1.2-3.8q-9 4.5-17.8.6z" fill="#F43F5E"/><path d="M9 26.5l-1.2 5 4.2.8 1.2-5.2z" fill="#E11D48"/>'},
+ {n:'Çiçekli',c:'#F43F5E',bg:'#FFE0E5',a:4,x:'<g transform="translate(22.5 8.5)"><circle cy="-2.6" r="1.8" fill="#fff"/><circle cx="2.5" cy="-.8" r="1.8" fill="#fff"/><circle cx="1.5" cy="2.2" r="1.8" fill="#fff"/><circle cx="-1.5" cy="2.2" r="1.8" fill="#fff"/><circle cx="-2.5" cy="-.8" r="1.8" fill="#fff"/><circle r="1.6" fill="#FFC233"/></g>'},
+ {n:'Parti',c:'#6366F1',bg:'#E4E5FF',a:3,nc:1,x:'<path d="M9.5 11L15 -2l6 13z" fill="#FFC233"/><path d="M11.4 7.2l7.4 1.2M12.6 4.2l4.6.8" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round"/><circle cx="15" cy="-2" r="1.8" fill="#F43F5E"/>'},
+ {n:'Çalışkan',c:'#0EA5E9',bg:'#D8F0FC',a:1,x:'<circle cx="12.5" cy="17" r="4.6" fill="#fff" fill-opacity=".25" stroke="#18212F" stroke-width="1.4"/><path d="M8 15.8L5 14" stroke="#18212F" stroke-width="1.4" stroke-linecap="round"/>'},
+ {n:'Sevimli',c:'#EC4899',bg:'#FFE1F1',a:3,x:'<path d="M23.5 9.5c-2.2-3.4-6-.2-3.4 2.8l3.4 3.2 3.4-3.2c2.6-3-1.2-6.200-3.4-2.800z" fill="#fff"/>'},
+ {n:'Uykucu',c:'#64748B',bg:'#E4E9F0',a:2,x:'<circle cx="12.5" cy="17" r="3.3" fill="#64748B"/><path d="M9.8 17.2q2.7 2.4 5.4 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><text x="21" y="9" font-size="7" font-weight="900" fill="#94A3B8" font-family="sans-serif">z</text><text x="25" y="5.5" font-size="5" font-weight="900" fill="#94A3B8" font-family="sans-serif">z</text>',ne:1}
+];
+function avSvg(i,z){const a=AVS[i]||AVS[0];return `<svg class="bh bh${a.a}" width="${z}" height="${z}" viewBox="0 0 32 32" aria-hidden="true" style="overflow:visible"><g class="bb">${a.nc?'':'<path class="bcr" d="M10 9l2-6 3 5 3-5 2 6z" fill="#F5A524"/>'}<circle cx="16" cy="19" r="11" fill="${a.c}"/>${a.ne?'':'<g class="bey"><circle cx="12.5" cy="17" r="3" fill="#fff"/><circle class="bpu" cx="12.5" cy="17" r="1.4" fill="#18212F"/></g>'}${a.x}<path class="bbk" d="M20 18l8 3-8 3z" fill="#F5A524"/></g></svg>`}
 const ACC=[['Mavi','#2F6BFF','#1E4FD1'],['Mor','#7C4DFF','#5A32CC'],['Turuncu','#F2711C','#C45610'],['Pembe','#E0457B','#B02F5C'],['Turkuaz','#0E9AA7','#0A7782']];
 function applyAccent(){const a=ACC[S.accent]||ACC[0],r=document.documentElement.style;const md=S.mode||'auto',de=document.documentElement;if(md==='auto')de.removeAttribute('data-theme');else de.setAttribute('data-theme',md);try{const mm=document.querySelector('meta[name=theme-color]');if(mm)mm.content=a[1]}catch(e){}r.setProperty('--brand',a[1]);r.setProperty('--brand-d',a[2])}
 let _su=null,_sv=null,_st=0;
@@ -826,10 +843,11 @@ function renderView(){
   const others=[['Elif',1480],['Mert',1210],['Zeynep',960],['Can',640],['Defne',410],['Burak',230]];
   const all=others.concat([[S.name||'Sen',S.xp,1]]).sort((a,b)=>b[1]-a[1]);
   v.innerHTML=`<div class="pad"><h2>Haftalık sıralama</h2><div class="card">${all.map((p,i)=>
-   `<div class="row lbr ${p[2]?'me':''}"><b style="width:22px">${i+1}</b><span class="av" style="overflow:hidden">${p[2]&&S.photo?`<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(p[0][0])}</span><span class="n">${esc(p[0])}</span><span class="x">${p[1]} XP</span></div>`).join('')}</div></div>`;
+   `<div class="row lbr ${p[2]?'me':''}"><b style="width:22px">${i+1}</b><span class="av" style="overflow:hidden">${p[2]&&S.photo?`<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:p[2]&&S.av!=null&&AVS[S.av]?avSvg(S.av,30):esc(p[0][0])}</span><span class="n">${esc(p[0])}</span><span class="x">${p[1]} XP</span></div>`).join('')}</div></div>`;
  }else{
-  v.innerHTML=`<div class="pad"><h2>Profil</h2><div class="card" style="display:flex;gap:14px;align-items:center;color:var(--brand)"><button data-act="pickphoto" aria-label="Fotoğraf seç" style="width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--line);flex:none">${S.photo?`<img src="${S.photo}" alt="Profil fotoğrafı" style="width:100%;height:100%;object-fit:cover">`:bird(56,'ok',2)}</button>
+  v.innerHTML=`<div class="pad"><h2>Profil</h2><div class="card" style="display:flex;gap:14px;align-items:center;color:var(--brand)"><button data-act="pickphoto" aria-label="Fotoğraf seç" style="width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:${!S.photo&&S.av!=null&&AVS[S.av]?AVS[S.av].bg:'var(--line)'};flex:none">${S.photo?`<img src="${S.photo}" alt="Profil fotoğrafı" style="width:100%;height:100%;object-fit:cover">`:S.av!=null&&AVS[S.av]?avSvg(S.av,58):bird(56,'ok',2)}</button>
   <div style="flex:1;color:var(--ink)"><input id="pn" class="ti" maxlength="20" value="${esc(S.name)}" placeholder="Adını yaz" aria-label="Adın" style="padding:10px;font-size:18px"><div style="display:flex;gap:14px;margin-top:6px;font-size:13px"><button data-act="pickphoto" style="color:var(--brand)">${S.photo?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${S.photo?'<button data-act="rmphoto" style="color:var(--mute)">Kaldır</button>':''}</div></div></div><input type="file" id="pf" accept="image/*" hidden>
+  <div class="card"><div style="font-size:13px;color:var(--mute);margin-bottom:10px">Hazır avatar seç</div><div class="avg">${AVS.map((a,i)=>`<button class="avb${!S.photo&&S.av===i?' on':''}" data-act="setav" data-av="${i}" aria-label="${a.n}" style="background:${a.bg}">${avSvg(i,44)}</button>`).join('')}</div></div>
   <div class="card"><div style="font-size:13px;color:var(--mute);margin-bottom:4px">Şehir</div><input id="pc" class="ti" maxlength="30" value="${esc(S.city||'')}" placeholder="Örn. İstanbul" aria-label="Şehir" style="padding:10px;font-size:16px"><div style="font-size:13px;color:var(--mute);margin:12px 0 4px">Hakkımda</div><textarea id="pb" class="ti" maxlength="140" rows="3" placeholder="Neden İngilizce öğreniyorsun? (en fazla 140 karakter)" aria-label="Hakkımda" style="padding:10px;font-size:16px;resize:none;width:100%;box-sizing:border-box">${esc(S.bio||'')}</textarea></div>
   <button class="btn" id="psave" data-act="saveprof" style="margin-top:10px">Kaydet</button>
   <div class="grid2"><div class="tile"><small>Günlük seri</small><b>${S.streak}</b></div><div class="tile"><small>Toplam XP</small><b>${S.xp}</b></div>
@@ -1131,6 +1149,7 @@ document.addEventListener('click',e=>{
   const n=g('pn'),c=g('pc'),b=g('pb');if(n!==null)S.name=n;if(c!==null)S.city=c;if(b!==null)S.bio=b;save();
   const bt=document.getElementById('psave');if(bt){bt.textContent='Kaydedildi ✓';setTimeout(()=>{const x=document.getElementById('psave');if(x)x.textContent='Kaydet'},1600)}return}
  if(d.act==='pickphoto'){const f=document.getElementById('pf');if(f)f.click();return}
+ if(d.act==='setav'){S.av=+d.av;S.photo='';save();render();return}
  if(d.act==='rmphoto'){S.photo='';save();render();return}
  if(d.act==='cards'){openPicker('cards');return}
  if(d.act==='sents'){openPicker('sents');return}
