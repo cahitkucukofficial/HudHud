@@ -656,7 +656,12 @@ function badges(){const d=id=>S.done.includes(id);return [
  {id:'b7',name:'Hedef avcısı',icon:'🎯',ok:(S.hits||0)>=3},
  {id:'b8',name:'9 ders',icon:'🏆',ok:S.done.length>=9},
  {id:'b9',name:'İlk taç',icon:'👑',ok:crownsTotal()>=1},
- {id:'b10',name:'Usta',icon:'🏅',ok:Object.values(S.crowns||{}).some(c=>c>=3)}]}
+ {id:'b10',name:'Usta',icon:'🏅',ok:Object.values(S.crowns||{}).some(c=>c>=3)},
+ {id:'b11',name:'Hikâye kurdu',icon:'📖',ok:Object.keys(S.stories||{}).length>=10},
+ {id:'b12',name:'Dinleyici',icon:'🎧',ok:(S.lis||0)>=3},
+ {id:'b13',name:'Konuşkan',icon:'🎤',ok:(S.spk||0)>=10},
+ {id:'b14',name:'100 kelime',icon:'📚',ok:S.learned.length>=100},
+ {id:'b15',name:'Düzenli',icon:'📅',ok:Object.values(S.act||{}).reduce((n,a)=>n+a.length,0)>=15}]}
 function showLevel(){
  $('#lesson').classList.add('on');
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
@@ -759,7 +764,27 @@ const STORIES=[
  {id:'s13',t:'Kütüphane',e:'📚',L:[['Ece','I want to borrow this book.','Bu kitabı ödünç almak istiyorum.'],['Librarian','Do you have a library card?','Kütüphane kartın var mı?'],['Ece','Yes, here it is.','Evet, işte.'],['Librarian','Please return it in two weeks.','Lütfen iki hafta içinde geri getir.'],['Ece','I will. Thank you!','Getireceğim. Teşekkürler!']],
   Q:[['Ece ne yapmak istiyor?','Kitap ödünç almak',['Kitap ödünç almak','Kitap satmak','Kitap yazmak']],['Kitap ne zaman iade edilecek?','İki hafta içinde',['İki hafta içinde','Yarın','Bir ay sonra']]]},
  {id:'s14',t:'Telefonda',e:'📱',L:[['Mert','Hello, can I speak to Selin?','Merhaba, Selin ile konuşabilir miyim?'],['Mom','She is not at home right now.','Şu an evde değil.'],['Mert','Can you give her a message?','Ona mesaj iletebilir misiniz?'],['Mom','Of course. What is it?','Tabii. Nedir?'],['Mert','Please tell her to call me back.','Lütfen beni geri aramasını söyleyin.']],
-  Q:[['Mert kiminle konuşmak istiyor?','Selin',['Selin','Anne','Öğretmen']],['Mert ne istiyor?','Selin\'in onu geri aramasını',['Selin\'in onu geri aramasını','Selin\'in eve gelmesini','Mesaj yazmasını']]]}];
+  Q:[['Mert kiminle konuşmak istiyor?','Selin',['Selin','Anne','Öğretmen']],['Mert ne istiyor?','Selin\'in onu geri aramasını',['Selin\'in onu geri aramasını','Selin\'in eve gelmesini','Mesaj yazmasını']]]},
+ {id:'s15',t:'Parkta',e:'🌳',L:[['Nil','Let us play in the park!','Hadi parkta oynayalım!'],['Can','Okay! I will bring my ball.','Tamam! Topumu getireceğim.'],['Nil','I like the swings.','Ben salıncakları seviyorum.'],['Can','Look! There is a duck on the lake.','Bak! Gölde bir ördek var.'],['Nil','It is so cute!','Çok sevimli!']],
+  Q:[['Can ne getirecek?','Topunu',['Topunu','Uçurtmasını','Bisikletini']],['Gölde ne var?','Bir ördek',['Bir ördek','Bir balık','Bir kuş']]]},
+ {id:'s16',t:'Süpermarkette',e:'🛍️',L:[['Mom','We need milk, eggs and bread.','Süt, yumurta ve ekmek lazım.'],['Ece','I will take the milk.','Sütü ben alırım.'],['Mom','Can you find the eggs?','Yumurtaları bulabilir misin?'],['Ece','Yes, they are next to the cheese.','Evet, peynirin yanındalar.'],['Mom','Great! Now let us pay.','Harika! Şimdi ödeyelim.']],
+  Q:[['Neler lazım?','Süt, yumurta ve ekmek',['Süt, yumurta ve ekmek','Elma ve su','Çay ve şeker']],['Yumurtalar nerede?','Peynirin yanında',['Peynirin yanında','Sütün arkasında','Rafın üstünde']]]},
+ {id:'s17',t:'Yeni komşu',e:'🏘️',L:[['Ali','Hello! I am your new neighbour.','Merhaba! Ben yeni komşunuzum.'],['Mrs Lee','Welcome! My name is Mrs Lee.','Hoş geldin! Adım Bayan Lee.'],['Ali','I live in the red house.','Kırmızı evde oturuyorum.'],['Mrs Lee','Would you like some tea?','Biraz çay ister misin?'],['Ali','Yes, please. Thank you!','Evet lütfen. Teşekkürler!']],
+  Q:[['Ali kimdir?','Yeni komşu',['Yeni komşu','Öğretmen','Doktor']],['Ali ne içecek?','Çay',['Çay','Su','Süt']]]},
+ {id:'s18',t:'Sinemada',e:'🎬',L:[['Zeynep','Two tickets for the seven o’clock film, please.','Yedi filmi için iki bilet lütfen.'],['Clerk','Here you are. Enjoy the movie!','Buyurun. Filmin keyfini çıkarın!'],['Zeynep','Do you want some popcorn?','Biraz patlamış mısır ister misin?'],['Tom','Yes, and a cola, please.','Evet, bir de kola lütfen.'],['Zeynep','Let us find our seats.','Koltuklarımızı bulalım.']],
+  Q:[['Kaç bilet alındı?','İki',['İki','Üç','Dört']],['Tom ne istiyor?','Patlamış mısır ve kola',['Patlamış mısır ve kola','Dondurma','Çikolata']]]},
+ {id:'s19',t:'Hasta arkadaş',e:'🤒',L:[['Mia','Why are you not at school?','Neden okulda değilsin?'],['Leo','I am ill. I have a fever.','Hastayım. Ateşim var.'],['Mia','Oh no! Did you take a pill?','Olamaz! Hap aldın mı?'],['Leo','Yes, and I am drinking water.','Evet, bir de su içiyorum.'],['Mia','Get well soon, my friend!','Çabuk iyileş arkadaşım!']],
+  Q:[['Leo neden okulda değil?','Hasta',['Hasta','Tatilde','Geç kaldı']],['Mia ne diyor?','Çabuk iyileş',['Çabuk iyileş','Görüşürüz','Teşekkürler']]]},
+ {id:'s20',t:'Kampa gidiyoruz',e:'⛺',L:[['Dad','We are going camping this weekend.','Bu hafta sonu kampa gidiyoruz.'],['Sam','Great! Can I bring my guitar?','Harika! Gitarımı getirebilir miyim?'],['Dad','Of course. We need a tent, too.','Tabii. Bir de çadır lazım.'],['Sam','I will pack my bag tonight.','Çantamı bu akşam hazırlayacağım.'],['Dad','Do not forget your jacket.','Montunu unutma.']],
+  Q:[['Ne zaman kampa gidecekler?','Hafta sonu',['Hafta sonu','Yarın','Gelecek ay']],['Sam ne getirmek istiyor?','Gitar',['Gitar','Top','Kitap']]]},
+ {id:'s21',t:'Kütüphane sınavı',e:'📝',L:[['Teacher','The test is on Friday.','Sınav cuma günü.'],['Ela','Which subject is it?','Hangi konu?'],['Teacher','It is about animals and food.','Hayvanlar ve yiyecekler hakkında.'],['Ela','I will study every evening.','Her akşam çalışacağım.'],['Teacher','Good luck, Ela!','Bol şans Ela!']],
+  Q:[['Sınav ne zaman?','Cuma',['Cuma','Pazartesi','Çarşamba']],['Ela ne yapacak?','Her akşam çalışacak',['Her akşam çalışacak','Çalışmayacak','Sadece hafta sonu çalışacak']]]},
+ {id:'s22',t:'Hava korkunç',e:'⛈️',L:[['Ben','Look at the sky! It is very dark.','Gökyüzüne bak! Çok karanlık.'],['Ayşe','I think a storm is coming.','Sanırım bir fırtına geliyor.'],['Ben','Let us go inside.','İçeri girelim.'],['Ayşe','Do you have an umbrella?','Şemsiyen var mı?'],['Ben','No, but I have a coat.','Hayır, ama montum var.']],
+  Q:[['Gökyüzü nasıl?','Çok karanlık',['Çok karanlık','Çok parlak','Bulutsuz']],['Ben’in neyi var?','Mont',['Mont','Şemsiye','Şapka']]]},
+ {id:'s23',t:'Doğum günü hediyesi',e:'🎁',L:[['Ada','What do you want for your birthday?','Doğum günün için ne istiyorsun?'],['Kaan','I want a new bicycle.','Yeni bir bisiklet istiyorum.'],['Ada','That is a great idea!','Bu harika bir fikir!'],['Kaan','And a big chocolate cake.','Bir de büyük bir çikolatalı pasta.'],['Ada','I will help you with the party.','Partide sana yardım edeceğim.']],
+  Q:[['Kaan ne istiyor?','Bisiklet ve pasta',['Bisiklet ve pasta','Oyun ve kitap','Telefon ve çanta']],['Ada ne yapacak?','Partide yardım edecek',['Partide yardım edecek','Hediye alacak','Pasta yapacak']]]},
+ {id:'s24',t:'Gezi planı',e:'🧳',L:[['Lina','Where is the station?','İstasyon nerede?'],['Guide','Go straight and turn left.','Düz git ve sola dön.'],['Lina','How long is the trip?','Yolculuk ne kadar sürüyor?'],['Guide','It is two hours by train.','Trenle iki saat.'],['Lina','Thank you for your help!','Yardımın için teşekkürler!']],
+  Q:[['İstasyona nasıl gidilir?','Düz gidip sola dönülür',['Düz gidip sola dönülür','Sağa dönülür','Geri gidilir']],['Yolculuk ne kadar?','İki saat',['İki saat','Bir saat','Üç saat']]]}];
 let SV=null;
 function storyCard(){
  const n=Object.keys(S.stories||{}).length;
@@ -1396,7 +1421,7 @@ function finish(){
  S.lastActive=day(0);revCheck();
  let crown=0;
  if(L.lv){const c0=S.crowns[L.l.id]||0,pass=L.first/L.total>=0.7;if(pass&&L.lv===c0+1&&c0<3){S.crowns[L.l.id]=c0+1;crown=1;S.gems=(S.gems||0)+5}else if(!pass&&c0<3)crown=-1}
- S.n=(S.n||0)+1;if(L.first===L.total)S.perf=(S.perf||0)+1;if(L.l.id==='practice')S.prac=(S.prac||0)+1;if(hit)S.hits=(S.hits||0)+1;
+ S.n=(S.n||0)+1;if(L.first===L.total)S.perf=(S.perf||0)+1;if(L.l.id==='practice')S.prac=(S.prac||0)+1;if(L.l.id==='listen')S.lis=(S.lis||0)+1;if(hit)S.hits=(S.hits||0)+1;
  const nb=badges().filter(b=>b.ok&&!bb.includes(b.id));
  save();
  const acc=Math.round(L.first/L.total*100);
