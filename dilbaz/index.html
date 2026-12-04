@@ -126,7 +126,7 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 .center h1{font-size:28px;font-weight:900}
 .center p{color:var(--mute);font-size:16px}
 .res{display:flex;gap:10px;width:100%}.res .tile{flex:1;text-align:center}
-.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;white-space:nowrap}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;width:max-content;max-width:86%;text-align:center;line-height:1.35}
 .say{align-self:center;width:96px;height:96px;border-radius:50%;background:var(--brand);box-shadow:0 6px 0 var(--brand-d);font-size:42px;display:grid;place-items:center}
 .say:active{transform:translateY(4px);box-shadow:0 2px 0 var(--brand-d)}
 .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -260,6 +260,7 @@ function pickVoice(){try{
  _sv=all.sort((x,y)=>sc(y)-sc(x))[0]||null;_sv&&(_sv._ok=want.test(_sv.name)&&!(other.test(_sv.name)&&!want.test(_sv.name)))}catch(e){}}
 try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
 function speak(t){try{
+ if(!('speechSynthesis' in window)){if(!window._ttsHint){window._ttsHint=1;toast('Bu tarayıcı sesi desteklemiyor. Chrome ile açmayı dene',6000)}return}
  const ss=speechSynthesis;pickVoice();
  clearTimeout(_st);
  const go=useV=>{try{
@@ -268,11 +269,12 @@ function speak(t){try{
   if(useV&&_sv){u.voice=_sv;if(!_sv._ok)u.pitch=S.voice==='m'?.75:1.15}
   else u.pitch=S.voice==='m'?.8:1.1;
   u.onstart=()=>{started=true};
+  if(!useV)setTimeout(()=>{if(!started&&!window._ttsHint){window._ttsHint=1;try{ss.cancel()}catch(e){}toast('Ses gelmiyor: Telefon Ayarları → Metinden sese bölümünde bir motor seç ve İngilizce sesi indir',6000)}},2500);
   u.onerror=e=>{if(useV&&!started&&e&&e.error!=='canceled'&&e.error!=='interrupted'){go(false)}};
   if(useV&&_sv)setTimeout(()=>{if(!started&&_su===u){try{ss.cancel()}catch(e){}go(false)}},1500);
   _su=u;if(ss.paused)ss.resume();ss.speak(u);
  }catch(e){}};
- if(ss.speaking||ss.pending){ss.cancel();_st=setTimeout(()=>go(true),120)}else go(true);
+ if(ss.speaking||ss.pending){ss.cancel();_st=setTimeout(()=>go(!!_sv),120)}else go(!!_sv);
 }catch(e){}}
 const ICON={
  learn:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 9l10 6 8-4.8V17h2V9z"/><path d="M6 13.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5l-6 3.6z"/></svg>',
@@ -1027,7 +1029,7 @@ function renderView(){
  }
 }
 function render(){dayCheck();unlockCheck();lgCheck();renderTop();renderTabs();renderView()}
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#app').appendChild(t);setTimeout(()=>t.remove(),1800)}
+function toast(m,ms){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#app').appendChild(t);setTimeout(()=>t.remove(),ms||1800)}
 
 /* ---------- ders ---------- */
 let L=null,W=null;
