@@ -261,9 +261,18 @@ function pickVoice(){try{
 try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
 function speak(t){try{
  const ss=speechSynthesis;pickVoice();
- if(ss.speaking||ss.pending)ss.cancel();
  clearTimeout(_st);
- _st=setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=(_sv&&_sv.lang)||'en-US';u.rate=.88;if(_sv){u.voice=_sv;if(!_sv._ok)u.pitch=S.voice==='m'?.75:1.15}_su=u;if(ss.paused)ss.resume();ss.speak(u)}catch(e){}},90);
+ const go=useV=>{try{
+  const u=new SpeechSynthesisUtterance(t);let started=false;
+  u.lang=((useV&&_sv&&_sv.lang)||'en-US').replace('_','-');u.rate=.88;
+  if(useV&&_sv){u.voice=_sv;if(!_sv._ok)u.pitch=S.voice==='m'?.75:1.15}
+  else u.pitch=S.voice==='m'?.8:1.1;
+  u.onstart=()=>{started=true};
+  u.onerror=e=>{if(useV&&!started&&e&&e.error!=='canceled'&&e.error!=='interrupted'){go(false)}};
+  if(useV&&_sv)setTimeout(()=>{if(!started&&_su===u){try{ss.cancel()}catch(e){}go(false)}},1500);
+  _su=u;if(ss.paused)ss.resume();ss.speak(u);
+ }catch(e){}};
+ if(ss.speaking||ss.pending){ss.cancel();_st=setTimeout(()=>go(true),120)}else go(true);
 }catch(e){}}
 const ICON={
  learn:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 9l10 6 8-4.8V17h2V9z"/><path d="M6 13.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5l-6 3.6z"/></svg>',
