@@ -54,10 +54,24 @@ def head(page,l):
     return page
 
 def bake(page,l):
-    def f(m):
-        key=m.group(3); v=tt(l,key)
-        return m.group(0) if v is None else m.group(1)+v+m.group(4)
-    return re.sub(r'(<(\w+)[^>]*\sdata-i="([^"]+)"[^>]*>)(?:.*?)(</\2>)',lambda m:(m.group(1)+(tt(l,m.group(3)) if tt(l,m.group(3)) is not None else '')+m.group(4)) if tt(l,m.group(3)) is not None else m.group(0),page,flags=re.S)
+    # dengeli etiket eşleme: iç içe aynı etiketlerde ilk kapanışta durmaz
+    out=[];pos=0
+    pat=re.compile(r'<(\w+)[^>]*\sdata-i="([^"]+)"[^>]*>')
+    while True:
+        m=pat.search(page,pos)
+        if not m: out.append(page[pos:]); break
+        tag=m.group(1); v=tt(l,m.group(2))
+        if v is None:
+            out.append(page[pos:m.end()]); pos=m.end(); continue
+        tp=re.compile(r'<(/?)'+tag+r'\b[^>]*>')
+        d=1;k=m.end();end=None
+        for t in tp.finditer(page,m.end()):
+            d+= -1 if t.group(1) else 1
+            if d==0: end=t.start(); break
+        if end is None:
+            out.append(page[pos:m.end()]); pos=m.end(); continue
+        out.append(page[pos:m.end()]+v); pos=end
+    return ''.join(out)
 
 def absol(page):
     return re.sub(r'(\\?")((?:gorseller/[^"\\]+|[a-z\-]+\.html(?:#[^"\\]*)?))(?=\\?")',r'\1/\2',page)
