@@ -1499,8 +1499,8 @@ function paintBook(){
 }
 function openPicker(m){
  PM=m;
- const row=(id,ic,t,sub)=>`<button class="opt" data-sec="${id}"><span style="font-size:26px">${ic}</span><span style="flex:1">${t}<br><small style="color:var(--mute);font-size:12px">${sub}</small></span></button>`;
- const secs=ORDER.map(id=>{const l=ALL.find(x=>x.id===id),n=WP.filter(w=>w.s===id&&S.learned.includes(w.en)).length;return row(id,l.icon,l.title,`${n}/${l.words.length} kelime öğrenildi`)}).join('');
+ const row=(id,ic,t,sub,done)=>`<button class="opt" data-sec="${id}"><span style="font-size:26px">${ic}</span><span style="flex:1">${t}<br><small style="color:var(--mute);font-size:12px">${sub}</small></span>${done?'<span aria-label="Tamamlandı" style="flex:none;width:26px;height:26px;border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900">✓</span>':''}</button>`;
+ const secs=ORDER.map(id=>{const l=ALL.find(x=>x.id===id),n=WP.filter(w=>w.s===id&&S.learned.includes(w.en)).length;return row(id,l.icon,l.title,`${n}/${l.words.length} kelime öğrenildi`,n>=l.words.length)}).join('');
  $('#lesson').classList.add('on');
  $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="close" aria-label="Kapat">✕</button><b style="font-size:20px;font-weight:900">${m==='cards'?'Hangi bölümden kelime öğrenelim?':'Hangi bölümden cümle kuralım?'}</b></div><div class="lb"><div class="opts">${row('all','🎲','Karışık','Tüm bölümler')}${secs}</div></div>`;
 }
