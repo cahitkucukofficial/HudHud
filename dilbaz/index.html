@@ -1369,8 +1369,8 @@ function spScore(target,heard){
  let sum=0;tw.forEach(w=>{let b=0;hw.forEach(x=>{b=Math.max(b,1-spLev(w,x)/Math.max(w.length,x.length))});sum+=b>=.8?1:b>=.6?.4:0});return sum/tw.length}
 function spBest(target,alts){let b=0,h='';(alts||[]).forEach(a=>{const sc=spScore(target,a);if(sc>b||!h){b=Math.max(b,sc);if(sc>=b)h=a}});return {sc:b,heard:h}}
 function spCards(){
- const chips=Object.keys(SP_SETS).map(k=>`<button class="fchip" style="padding:10px 12px;white-space:nowrap" data-act="spopen" data-set="${k}">${SP_SETS[k].ic} ${SP_SETS[k].t}</button>`).join('');
- return `<div class="card" style="margin-top:10px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🎤</span><span style="flex:1"><b>Konuşma pratiği</b><br><small style="color:var(--mute);font-size:13px">Söyle, uygulama dinlesin · her doğruya +3 XP</small></span></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${chips}</div></div>`}
+ const ks=Object.keys(SP_SETS),chips=ks.map((k,i)=>`<button class="fchip" style="padding:10px 4px;font-size:13px;flex-direction:row;justify-content:center;align-items:center;gap:4px;text-align:center;line-height:1.2;min-height:50px${ks.length%2&&i===ks.length-1?';grid-column:span 2':''}" data-act="spopen" data-set="${k}"><span style="font-size:18px">${SP_SETS[k].ic}</span><span style="font-size:13px;white-space:nowrap">${SP_SETS[k].t}</span></button>`).join('');
+ return `<div class="card" style="margin-top:10px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🎤</span><span style="flex:1"><b>Konuşma pratiği</b><br><small style="color:var(--mute);font-size:13px">Söyle, uygulama dinlesin · her doğruya +3 XP</small></span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${chips}</div></div>`}
 function openSpeak(set){
  if(!spOK()){toast('Bu cihazda konuşma tanıma yok');return}
  let items;
