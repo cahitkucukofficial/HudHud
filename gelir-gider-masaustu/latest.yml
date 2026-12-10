@@ -1,8 +1,8 @@
-version: 1.0.6
+version: 1.0.7
 files:
-  - url: Hudhud-Gelir-Gider-Kurulum-1.0.6.exe
-    sha512: B1m2tVOOjT4F+KPWlTP/iBxH9C0QZVf9unQ0wV7InRAf9BztxgtoaAaIZL3zPLFLsz9mtqQJn2IllgkPr1hJiw==
-    size: 83268366
-path: Hudhud-Gelir-Gider-Kurulum-1.0.6.exe
-sha512: B1m2tVOOjT4F+KPWlTP/iBxH9C0QZVf9unQ0wV7InRAf9BztxgtoaAaIZL3zPLFLsz9mtqQJn2IllgkPr1hJiw==
-releaseDate: '2026-12-10T17:24:56.934Z'
+  - url: Hudhud-Gelir-Gider-Kurulum-1.0.7.exe
+    sha512: ySSV5vQINpIdqvCJidEYvJ4EmUcTMmF9UDa/9pc6BErBsGs3BYqVl6JscE7TBVNCaSamIvNHyzJJZw518pd+yQ==
+    size: 83268616
+path: Hudhud-Gelir-Gider-Kurulum-1.0.7.exe
+sha512: ySSV5vQINpIdqvCJidEYvJ4EmUcTMmF9UDa/9pc6BErBsGs3BYqVl6JscE7TBVNCaSamIvNHyzJJZw518pd+yQ==
+releaseDate: '2026-12-10T17:30:15.752Z'
