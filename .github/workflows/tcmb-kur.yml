@@ -1,0 +1,25 @@
+name: TCMB kur dosyasi
+on:
+  schedule:
+    - cron: "50 12 * * 1-5"   # hafta ici 15:50 (TSİ); TCMB kurlari 15:30'da yayinlar
+    - cron: "30 6 * * 1-5"    # sabah yedek (onceki gunun kuru)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: TCMB today.xml indir
+        run: |
+          curl -fsSL --retry 3 --max-time 30 -A "Mozilla/5.0 HudhudKur" https://www.tcmb.gov.tr/kurlar/today.xml -o /tmp/today.xml
+          grep -q "<Tarih_Date" /tmp/today.xml
+          mkdir -p gelir-gider-app
+          cp /tmp/today.xml gelir-gider-app/tcmb-today.xml
+      - name: Degisiklik varsa kaydet
+        run: |
+          git config user.name "kur-bot"
+          git config user.email "kur-bot@users.noreply.github.com"
+          git add gelir-gider-app/tcmb-today.xml
+          if git diff --cached --quiet; then echo "degisiklik yok"; else git commit -m "TCMB kur dosyasi guncellendi" && git push; fi
