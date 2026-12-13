@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var m=JSON.parse(localStorage.getItem('dilbaz-v1')||'{}').mode;if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
+<script>try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){var g=document.createElement('style');g.textContent='#app{visibility:hidden}';document.head.appendChild(g);var t0=Date.now(),p=null;var bak=function(){if(!p&&document.body){p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';document.body.appendChild(p)}if((p&&p.offsetHeight>0)||Date.now()-t0>800){g.remove();if(p)p.remove();return}requestAnimationFrame(bak)};requestAnimationFrame(bak)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
