@@ -30,8 +30,8 @@
     } catch (e) {}
   }
 
-  window.KasaMagaza = window.KasaMagaza || {};
-  window.KasaMagaza.paylas = async function (blob, dosyaAdi) {
+  window.HudhudMagaza = window.HudhudMagaza || {};
+  window.HudhudMagaza.paylas = async function (blob, dosyaAdi) {
     eskileriTemizle();
     var yol = KOK + "/" + Date.now() + "/" + dosyaAdi;
     var veri = await blobBase64(blob);
