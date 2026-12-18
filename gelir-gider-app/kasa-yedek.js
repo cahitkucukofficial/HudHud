@@ -1,6 +1,6 @@
-/* Gelir Gider Hudhud CK — otomatik yedek köprüsü (iOS).
+/* Gelir Gider Hudhud CK — otomatik yedek köprüsü (iOS ve Android).
    Yedekleri uygulamanın kendi alanına (uygulama Documents klasörü; Dosyalar uygulamasında GÖRÜNMEZ) yazar.
-   WebView depolaması işletim sistemi tarafından temizlense bile kalır; iPhone'un iCloud cihaz yedeğine dahildir.
+   WebView depolaması işletim sistemi tarafından temizlense bile kalır; iPhone iCloud ve Android Google yedeğine dahildir.
    Resmî @capacitor/filesystem eklentisini kullanır. Kasa kayıt/depolama koduna dokunmaz. */
 (function () {
   var C = window.Capacitor;
