@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="isokur.xsl"?>
-<Tarih_Date Tarih="17.12.2026" Date="12/17/2026"  Bulten_No="2026/238" >
+<Tarih_Date Tarih="18.12.2026" Date="12/18/2026"  Bulten_No="2026/239" >
 	<Currency CrossOrder="0" Kod="USD" CurrencyCode="USD">
 			<Unit>1</Unit>
 			<Isim>ABD DOLARI</Isim>
 			<CurrencyName>US DOLLAR</CurrencyName>
-			<ForexBuying>51.2131</ForexBuying>
-			<ForexSelling>51.3053</ForexSelling>
-			<BanknoteBuying>51.1772</BanknoteBuying>
-			<BanknoteSelling>51.3823</BanknoteSelling>
+			<ForexBuying>51.2318</ForexBuying>
+			<ForexSelling>51.3241</ForexSelling>
+			<BanknoteBuying>51.1959</BanknoteBuying>
+			<BanknoteSelling>51.4011</BanknoteSelling>
 			<CrossRateUSD/>
 			<CrossRateOther/>
 		
@@ -17,11 +17,11 @@
 			<Unit>1</Unit>
 			<Isim>AVUSTRALYA DOLARI</Isim>
 			<CurrencyName>AUSTRALIAN DOLLAR</CurrencyName>
-			<ForexBuying>32.7567</ForexBuying>
-			<ForexSelling>32.9704</ForexSelling>
-			<BanknoteBuying>32.6061</BanknoteBuying>
-			<BanknoteSelling>33.1682</BanknoteSelling>
-				<CrossRateUSD>1.5598</CrossRateUSD>
+			<ForexBuying>33.0669</ForexBuying>
+			<ForexSelling>33.2825</ForexSelling>
+			<BanknoteBuying>32.9148</BanknoteBuying>
+			<BanknoteSelling>33.4822</BanknoteSelling>
+				<CrossRateUSD>1.5457</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -29,11 +29,11 @@
 			<Unit>1</Unit>
 			<Isim>DANİMARKA KRONU</Isim>
 			<CurrencyName>DANISH KRONE</CurrencyName>
-			<ForexBuying>7.3142</ForexBuying>
-			<ForexSelling>7.3501</ForexSelling>
-			<BanknoteBuying>7.3091</BanknoteBuying>
-			<BanknoteSelling>7.3670</BanknoteSelling>
-				<CrossRateUSD>6.9910</CrossRateUSD>
+			<ForexBuying>7.3367</ForexBuying>
+			<ForexSelling>7.3728</ForexSelling>
+			<BanknoteBuying>7.3316</BanknoteBuying>
+			<BanknoteSelling>7.3897</BanknoteSelling>
+				<CrossRateUSD>6.9721</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -41,35 +41,35 @@
 			<Unit>1</Unit>
 			<Isim>EURO</Isim>
 			<CurrencyName>EURO</CurrencyName>
-			<ForexBuying>54.7647</ForexBuying>
-			<ForexSelling>54.8634</ForexSelling>
-			<BanknoteBuying>54.7264</BanknoteBuying>
-			<BanknoteSelling>54.9457</BanknoteSelling>
+			<ForexBuying>54.9333</ForexBuying>
+			<ForexSelling>55.0322</ForexSelling>
+			<BanknoteBuying>54.8948</BanknoteBuying>
+			<BanknoteSelling>55.1148</BanknoteSelling>
 				<CrossRateUSD/>
-				<CrossRateOther>1.0694</CrossRateOther>
+				<CrossRateOther>1.0723</CrossRateOther>
 		
 	</Currency>
 	<Currency CrossOrder="10" Kod="GBP" CurrencyCode="GBP">
 			<Unit>1</Unit>
 			<Isim>İNGİLİZ STERLİNİ</Isim>
 			<CurrencyName>POUND STERLING</CurrencyName>
-			<ForexBuying>65.3236</ForexBuying>
-			<ForexSelling>65.6642</ForexSelling>
-			<BanknoteBuying>65.2779</BanknoteBuying>
-			<BanknoteSelling>65.7627</BanknoteSelling>
+			<ForexBuying>65.4370</ForexBuying>
+			<ForexSelling>65.7781</ForexSelling>
+			<BanknoteBuying>65.3912</BanknoteBuying>
+			<BanknoteSelling>65.8768</BanknoteSelling>
 				<CrossRateUSD/>
-				<CrossRateOther>1.2777</CrossRateOther>
+				<CrossRateOther>1.2795</CrossRateOther>
 		
 	</Currency>
 	<Currency CrossOrder="3" Kod="CHF" CurrencyCode="CHF">
 			<Unit>1</Unit>
 			<Isim>İSVİÇRE FRANGI</Isim>
 			<CurrencyName>SWISS FRANK</CurrencyName>
-			<ForexBuying>58.6851</ForexBuying>
-			<ForexSelling>59.0619</ForexSelling>
-			<BanknoteBuying>58.5971</BanknoteBuying>
-			<BanknoteSelling>59.1505</BanknoteSelling>
-				<CrossRateUSD>0.8707</CrossRateUSD>
+			<ForexBuying>58.9747</ForexBuying>
+			<ForexSelling>59.3533</ForexSelling>
+			<BanknoteBuying>58.8862</BanknoteBuying>
+			<BanknoteSelling>59.4423</BanknoteSelling>
+				<CrossRateUSD>0.8667</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -77,11 +77,11 @@
 			<Unit>1</Unit>
 			<Isim>İSVEÇ KRONU</Isim>
 			<CurrencyName>SWEDISH KRONA</CurrencyName>
-			<ForexBuying>4.8074</ForexBuying>
-			<ForexSelling>4.8572</ForexSelling>
-			<BanknoteBuying>4.8040</BanknoteBuying>
-			<BanknoteSelling>4.8683</BanknoteSelling>
-				<CrossRateUSD>10.61</CrossRateUSD>
+			<ForexBuying>4.8441</ForexBuying>
+			<ForexSelling>4.8943</ForexSelling>
+			<BanknoteBuying>4.8408</BanknoteBuying>
+			<BanknoteSelling>4.9056</BanknoteSelling>
+				<CrossRateUSD>10.53</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -89,11 +89,11 @@
 			<Unit>1</Unit>
 			<Isim>KANADA DOLARI</Isim>
 			<CurrencyName>CANADIAN DOLLAR</CurrencyName>
-			<ForexBuying>35.3729</ForexBuying>
-			<ForexSelling>35.5324</ForexSelling>
-			<BanknoteBuying>35.2420</BanknoteBuying>
-			<BanknoteSelling>35.6674</BanknoteSelling>
-				<CrossRateUSD>1.4459</CrossRateUSD>
+			<ForexBuying>35.4489</ForexBuying>
+			<ForexSelling>35.6088</ForexSelling>
+			<BanknoteBuying>35.3178</BanknoteBuying>
+			<BanknoteSelling>35.7441</BanknoteSelling>
+				<CrossRateUSD>1.4433</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -101,10 +101,10 @@
 			<Unit>1</Unit>
 			<Isim>KUVEYT DİNARI</Isim>
 			<CurrencyName>KUWAITI DINAR</CurrencyName>
-			<ForexBuying>164.1716</ForexBuying>
-			<ForexSelling>166.3197</ForexSelling>
-			<BanknoteBuying>161.7090</BanknoteBuying>
-			<BanknoteSelling>168.8145</BanknoteSelling>
+			<ForexBuying>164.2315</ForexBuying>
+			<ForexSelling>166.3805</ForexSelling>
+			<BanknoteBuying>161.7681</BanknoteBuying>
+			<BanknoteSelling>168.8762</BanknoteSelling>
 				<CrossRateUSD/>
 				<CrossRateOther>3.2237</CrossRateOther>
 		
@@ -113,11 +113,11 @@
 			<Unit>1</Unit>
 			<Isim>NORVEÇ KRONU</Isim>
 			<CurrencyName>NORWEGIAN KRONE</CurrencyName>
-			<ForexBuying>5.0582</ForexBuying>
-			<ForexSelling>5.0922</ForexSelling>
-			<BanknoteBuying>5.0547</BanknoteBuying>
-			<BanknoteSelling>5.1039</BanknoteSelling>
-				<CrossRateUSD>10.10</CrossRateUSD>
+			<ForexBuying>5.1113</ForexBuying>
+			<ForexSelling>5.1456</ForexSelling>
+			<BanknoteBuying>5.1077</BanknoteBuying>
+			<BanknoteSelling>5.1575</BanknoteSelling>
+				<CrossRateUSD>9.9987</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -125,11 +125,11 @@
 			<Unit>1</Unit>
 			<Isim>SUUDİ ARABİSTAN RİYALİ</Isim>
 			<CurrencyName>SAUDI RIYAL</CurrencyName>
-			<ForexBuying>13.6504</ForexBuying>
-			<ForexSelling>13.6750</ForexSelling>
-			<BanknoteBuying>13.5480</BanknoteBuying>
-			<BanknoteSelling>13.7775</BanknoteSelling>
-				<CrossRateUSD>3.7518</CrossRateUSD>
+			<ForexBuying>13.6562</ForexBuying>
+			<ForexSelling>13.6808</ForexSelling>
+			<BanknoteBuying>13.5538</BanknoteBuying>
+			<BanknoteSelling>13.7834</BanknoteSelling>
+				<CrossRateUSD>3.7515</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -137,11 +137,11 @@
 			<Unit>100</Unit>
 			<Isim>JAPON YENİ</Isim>
 			<CurrencyName>JAPENESE YEN</CurrencyName>
-			<ForexBuying>31.5291</ForexBuying>
-			<ForexSelling>31.7379</ForexSelling>
-			<BanknoteBuying>31.4125</BanknoteBuying>
-			<BanknoteSelling>31.8585</BanknoteSelling>
-				<CrossRateUSD>162.04</CrossRateUSD>
+			<ForexBuying>31.6755</ForexBuying>
+			<ForexSelling>31.8853</ForexSelling>
+			<BanknoteBuying>31.5583</BanknoteBuying>
+			<BanknoteSelling>32.0064</BanknoteSelling>
+				<CrossRateUSD>161.35</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -149,11 +149,11 @@
 			<Unit>1</Unit>
 			<Isim>RUMEN LEYİ</Isim>
 			<CurrencyName>NEW LEU</CurrencyName>
-			<ForexBuying>10.1813</ForexBuying>
-			<ForexSelling>10.3145</ForexSelling>
+			<ForexBuying>10.2128</ForexBuying>
+			<ForexSelling>10.3464</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
-				<CrossRateUSD>5.0019</CrossRateUSD>
+				<CrossRateUSD>4.9883</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -161,11 +161,11 @@
 			<Unit>1</Unit>
 			<Isim>RUS RUBLESİ</Isim>
 			<CurrencyName>RUSSIAN ROUBLE</CurrencyName>
-			<ForexBuying>0.61030</ForexBuying>
-			<ForexSelling>0.61829</ForexSelling>
+			<ForexBuying>0.61288</ForexBuying>
+			<ForexSelling>0.62090</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
-				<CrossRateUSD>83.44</CrossRateUSD>
+				<CrossRateUSD>83.12</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -173,11 +173,11 @@
 			<Unit>1</Unit>
 			<Isim>ÇİN YUANI</Isim>
 			<CurrencyName>CHINESE RENMINBI</CurrencyName>
-			<ForexBuying>7.5899</ForexBuying>
-			<ForexSelling>7.6892</ForexSelling>
+			<ForexBuying>7.5997</ForexBuying>
+			<ForexSelling>7.6991</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
-				<CrossRateUSD>6.7097</CrossRateUSD>
+				<CrossRateUSD>6.7035</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -185,11 +185,11 @@
 			<Unit>1</Unit>
 			<Isim>PAKİSTAN RUPİSİ</Isim>
 			<CurrencyName>PAKISTANI RUPEE</CurrencyName>
-			<ForexBuying>0.18407</ForexBuying>
-			<ForexSelling>0.18648</ForexSelling>
+			<ForexBuying>0.18413</ForexBuying>
+			<ForexSelling>0.18654</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
-				<CrossRateUSD>276.66</CrossRateUSD>
+				<CrossRateUSD>276.68</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -197,11 +197,11 @@
 			<Unit>1</Unit>
 			<Isim>KATAR RİYALİ</Isim>
 			<CurrencyName>QATARI RIAL</CurrencyName>
-			<ForexBuying>13.9669</ForexBuying>
-			<ForexSelling>14.1496</ForexSelling>
+			<ForexBuying>13.9710</ForexBuying>
+			<ForexSelling>14.1538</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
-				<CrossRateUSD>3.6462</CrossRateUSD>
+				<CrossRateUSD>3.6465</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -209,8 +209,8 @@
 			<Unit>1</Unit>
 			<Isim>GÜNEY KORE WONU</Isim>
 			<CurrencyName>SOUTH KOREAN WON</CurrencyName>
-			<ForexBuying>0.03782</ForexBuying>
-			<ForexSelling>0.03832</ForexSelling>
+			<ForexBuying>0.03786</ForexBuying>
+			<ForexSelling>0.03835</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
 				<CrossRateUSD>1346</CrossRateUSD>
@@ -221,8 +221,8 @@
 			<Unit>1</Unit>
 			<Isim>AZERBAYCAN YENİ MANATI</Isim>
 			<CurrencyName>AZERBAIJANI NEW MANAT</CurrencyName>
-			<ForexBuying>29.9565</ForexBuying>
-			<ForexSelling>30.3485</ForexSelling>
+			<ForexBuying>29.9674</ForexBuying>
+			<ForexSelling>30.3595</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
 				<CrossRateUSD>1.7000</CrossRateUSD>
@@ -233,11 +233,11 @@
 			<Unit>1</Unit>
 			<Isim>BİRLEŞİK ARAP EMİRLİKLERİ DİRHEMİ</Isim>
 			<CurrencyName>UNITED ARAB EMIRATES DIRHAM</CurrencyName>
-			<ForexBuying>13.8657</ForexBuying>
-			<ForexSelling>14.0471</ForexSelling>
+			<ForexBuying>13.8700</ForexBuying>
+			<ForexSelling>14.0515</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
-				<CrossRateUSD>3.6728</CrossRateUSD>
+				<CrossRateUSD>3.6730</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -245,11 +245,11 @@
 			<Unit>1</Unit>
 			<Isim>KAZAKİSTAN TENGESİ</Isim>
 			<CurrencyName>KAZAKHSTAN TENGE</CurrencyName>
-			<ForexBuying>0.10969</ForexBuying>
-			<ForexSelling>0.11113</ForexSelling>
+			<ForexBuying>0.10995</ForexBuying>
+			<ForexSelling>0.11139</ForexSelling>
 			<BanknoteBuying></BanknoteBuying>
 			<BanknoteSelling></BanknoteSelling>
-				<CrossRateUSD>464.27</CrossRateUSD>
+				<CrossRateUSD>463.33</CrossRateUSD>
 				<CrossRateOther/>
 		
 	</Currency>
@@ -257,11 +257,11 @@
 		<Unit>1</Unit>
 		<Isim>ÖZEL ÇEKME HAKKI (SDR)                            </Isim>
 		<CurrencyName>SPECIAL DRAWING RIGHT (SDR)                       </CurrencyName>
-		<ForexBuying>68.0734</ForexBuying>
+		<ForexBuying>68.1871</ForexBuying>
 		<ForexSelling/>
 		<BanknoteBuying/>
 		<BanknoteSelling/>
 		<CrossRateUSD/>
-		<CrossRateOther>1.32802</CrossRateOther>
+		<CrossRateOther>1.32976</CrossRateOther>
 	</Currency>
 </Tarih_Date>
