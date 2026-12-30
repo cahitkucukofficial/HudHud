@@ -85,7 +85,7 @@ for l in langs:
     open(f'{l}/index.html','w',encoding='utf-8').write(p)
 
 # sitemap
-pages=sorted(f for f in glob.glob('*.html') if f!='index.html')
+pages=sorted(f for f in glob.glob('*.html') if f!='index.html' and 'http-equiv="refresh"' not in open(f,encoding='utf-8').read())
 x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for l in ['tr']+langs:
     x+=f'<url><loc>{url(l)}</loc>'+''.join(f'<xhtml:link rel="alternate" hreflang="{m}" href="{url(m)}"/>' for m in ['tr']+langs)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en")}"/></url>\n'
