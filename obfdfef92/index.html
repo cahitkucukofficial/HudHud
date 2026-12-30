@@ -18,7 +18,7 @@ if(OZ.app)try{var d=document.documentElement.style;if(localStorage.getItem("hh:k
 <script>
 // iPhone, simgeden açılan sayfayı saat şeridi kadar (47 px) kısa açabiliyor; belge ekran boyuna uzatılınca tam ekranı veriyor (WebKit 301108, 301994).
 // Hangi yolun tuttuğu telefona göre değişebildiği için yollar açılışta sırayla denenir, tutan kalır; hiçbiri tutmazsa sayfa eski haline döner.
-// Sayfa kısa değilse hiçbir şey yapmaz. Hiçbir kaydı okumaz, yazmaz. Tutan yolun sırası OZ.boy.n (ölçü ekranında "yol").
+// Sayfa kısa değilse hiçbir şey yapmaz. Hiçbir kaydı okumaz, yazmaz. Tutan yolun sırası OZ.boy.n.
 (function(){
 if(navigator.standalone!==true)return;
 var D=document,st=D.createElement("style"),H=screen.height,p=D.createElement("div"),B=OZ.boy={n:0,ilk:innerHeight,bitti:0},t0=0;
