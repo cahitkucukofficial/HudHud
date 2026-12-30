@@ -15,6 +15,29 @@ try{OZ.k=m?m[1]:OZ.app?localStorage.getItem("oz:k"):null}catch(e){OZ.k=m&&m[1]}
 if(!OZ.k)return;document.documentElement.className="y";
 if(OZ.app)try{var d=document.documentElement.style;if(localStorage.getItem("hh:koyu")==="1")d.background="#12161D";var a=localStorage.getItem("kd_acilis")==="0",z=localStorage.getItem(a?"hh:zA":"hh:zS")||localStorage.getItem("hh:zA");if(z){document.documentElement.className="";d.background=z;d.backgroundSize="100% 300vh";d.backgroundPosition="0 -100vh";d.backgroundRepeat="no-repeat";var b=document.createElement("style");b.textContent="html body{background:transparent}";document.head.appendChild(b);OZ.b=a?b:null;var r=z.match(/#[0-9a-fA-F]{6}/),t=document.querySelector("meta[name=theme-color]");if(r){d.backgroundColor=r[0];if(!a)t.setAttribute("content",r[0])}}}catch(e){}})()</script>
 </head><body><div id="root"></div>
+<script>
+// iPhone, simgeden açılan sayfayı saat şeridi kadar (47 px) kısa açabiliyor; belge ekran boyuna uzatılınca tam ekranı veriyor (WebKit 301108, 301994).
+// Hangi yolun tuttuğu telefona göre değişebildiği için yollar açılışta sırayla denenir, tutan kalır; hiçbiri tutmazsa sayfa eski haline döner.
+// Sayfa kısa değilse hiçbir şey yapmaz. Hiçbir kaydı okumaz, yazmaz. Tutan yolun sırası OZ.boy.n (ölçü ekranında "yol").
+(function(){
+if(navigator.standalone!==true)return;
+var D=document,st=D.createElement("style"),H=screen.height,p=D.createElement("div"),B=OZ.boy={n:0,ilk:innerHeight,bitti:0},t0=0;
+p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none";D.body.appendChild(p);
+function kisa(){var u=p.offsetHeight;return u>0&&innerHeight>innerWidth&&Math.abs(H-innerHeight-u)<4}
+function boy(h,ek){return"html,body{height:"+h+"px!important;min-height:"+h+"px!important;"+(ek||"")+"}"}
+var V="overflow:visible!important",yol=[
+ function(){return"html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))!important}"},
+ function(){return boy(H)},
+ function(){return boy(H,V)},
+ function(){setTimeout(function(){if(B.n===4){scrollTo(0,1);scrollTo(0,0)}},150);return boy(H+1,V)},
+ function(){return"html,body{position:fixed!important;inset:0!important;width:100%!important;height:"+H+"px!important;overflow:hidden!important}"},
+ function(){var m=D.querySelector("meta[name=viewport]"),c=m.content;m.content=c.replace("viewport-fit=cover","viewport-fit=auto");setTimeout(function(){m.content=c},120);return boy(H,V)}];
+function dene(){if(B.n>=yol.length){B.n=-1;B.bitti=1;st.textContent="";scrollTo(0,0);return}t0=Date.now();st.textContent="@media (orientation:portrait){"+yol[B.n++]()+"}";D.head.appendChild(st)}
+function bak(){if(B.bitti||D.hidden){t0+=100;return}
+ if(!kisa()){if(B.n&&innerHeight>innerWidth&&innerHeight>B.ilk){B.bitti=1;B.sure=Date.now()-B.bas;scrollTo(0,0)}return}
+ if(!B.n){B.bas=Date.now();dene()}else if(Date.now()-t0>1300)dene()}
+bak();var z=setInterval(function(){bak();if(B.bitti)clearInterval(z)},100);setTimeout(function(){if(!B.n)clearInterval(z)},15000);
+})()</script>
 <script>(function(){
 if(OZ.app&&OZ.k){var u=document.createElement("div");u.id="oz-s";u.setAttribute("aria-hidden","true");u.style.cssText="position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none;background-color:"+getComputedStyle(document.documentElement).backgroundColor;document.body.appendChild(u)}
 var D=document,AD="oz-1";
