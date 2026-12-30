@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>·</title>
+<link rel="apple-touch-icon" href="s.png"><link rel="icon" href="s.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#F5F5F4">
+<style>html,body{margin:0;height:100%;background:#fff}#root{height:100%}
+html.y,html.y body{background-color:#F5F5F4}#o{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;font:16px/1.55 -apple-system,system-ui,sans-serif;color:#3a3733;text-align:center;background:#F5F5F4;z-index:9}#o>div{max-width:330px}#o button{font:600 16px -apple-system,system-ui,sans-serif;border:0;border-radius:10px;padding:13px 22px;background:#1A1A1A;color:#fff;margin-top:16px}#o input{font:16px -apple-system,system-ui,sans-serif;width:100%;box-sizing:border-box;border:1px solid #cfc8b8;border-radius:10px;padding:12px;margin-top:14px;background:#fff;color:#222}</style>
+<script>var OZ={};(function(){var m=/^#([\w-]{43})$/.exec(location.hash);OZ.app=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+try{OZ.k=m?m[1]:OZ.app?localStorage.getItem("okd:k"):null}catch(e){OZ.k=m&&m[1]}
+if(!OZ.k)return;document.documentElement.className="y";
+if(OZ.app)try{var z=localStorage.getItem("okd:z");if(/^#[0-9a-fA-F]{6}$/.test(z||"")){document.documentElement.className="";document.documentElement.style.backgroundColor=z;OZ.b=document.createElement("style");OZ.b.textContent="html body{background:transparent}";document.head.appendChild(OZ.b);document.querySelector("meta[name=theme-color]").setAttribute("content",z)}}catch(e){}})()</script>
+</head><body><div id="root"></div>
+<script>(function(){
+var D=document,AD="okd-1";
+function ekran(h){var o=D.getElementById("o")||D.body.appendChild(D.createElement("div"));o.id="o";o.innerHTML="<div>"+h+"</div>";return o}
+function kapat(){var o=D.getElementById("o");if(o)o.remove()}
+function bos(){D.documentElement.className="y";if(!OZ.app){ekran("Bu sayfa açılamadı.");return}
+ var o=ekran('Bu sayfa açılamadı.<input id="b" type="url" autocomplete="off" placeholder="Bağlantı"><button id="a">Aç</button>');
+ o.querySelector("#a").onclick=function(){var m=/#([\w-]{43})\s*$/.exec(o.querySelector("#b").value);if(!m)return;try{localStorage.setItem("okd:k",m[1])}catch(e){}if(location.hash==="#"+m[1])location.reload();else location.hash=m[1]}}
+function b64(s){s=atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=");var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function sureli(p,ms){return Promise.race([p,new Promise(function(_,j){setTimeout(function(){j(Error("sure"))},ms)})])}
+function sonSurum(ms){return sureli(fetch("v.json?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("v");return r.json()}),ms).then(function(j){return j.s})}
+async function kutu(){try{return await caches.open(AD)}catch(e){return null}}
+async function cek(){
+ var c=await kutu(),s=null,r=null;try{s=await sonSurum(4000)}catch(e){}
+ if(s){try{r=c&&await c.match(s+".bin")}catch(e){}
+  if(!r){try{r=await fetch(s+".bin");if(!r.ok)r=null;else if(c){try{await c.put(s+".bin",r.clone());for(var q of await c.keys())if(/\.bin$/.test(q.url)&&q.url.indexOf(s)<0)await c.delete(q)}catch(e){}}}catch(e){r=null}}}
+ if(!r&&c)try{for(var q of await c.keys())if(/\.bin$/.test(q.url)){r=await c.match(q);s=/([0-9a-f]+)\.bin$/.exec(q.url)[1]}}catch(e){}
+ if(!r)throw Error("ag");return{s:s,b:new Uint8Array(await r.arrayBuffer())}}
+async function ac(v){
+ var k=await crypto.subtle.importKey("raw",b64(OZ.k),"AES-GCM",false,["decrypt"]);
+ var d=await crypto.subtle.decrypt({name:"AES-GCM",iv:v.b.subarray(0,12)},k,v.b.subarray(12));
+ return JSON.parse(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("gzip"))).text())}
+function calistir(p,s){
+ kapat();D.documentElement.className="";if(OZ.b)OZ.b.remove();
+ window.OZ_SURUM=s;
+ var st=D.createElement("style");st.textContent=p.css;D.head.insertBefore(st,D.head.querySelector("style"));
+ p.js.forEach(function(t){var e=D.createElement("script");e.textContent=t;D.body.appendChild(e);e.remove()})}
+async function basla(){
+ var v,p,y=setTimeout(function(){ekran("Açılıyor…")},2500);
+ try{v=await cek()}catch(e){clearTimeout(y);ekran('İnternet bağlantısı kurulamadı.<br><button onclick="location.reload()">Yeniden dene</button>');return}
+ clearTimeout(y);
+ try{p=await ac(v)}catch(e){if(!window.DecompressionStream){ekran("Bu tarayıcı çok eski.");return}
+  try{if(localStorage.getItem("okd:k")===OZ.k)localStorage.removeItem("okd:k")}catch(x){}bos();return}
+ D.title=p.ad;var m=D.createElement("meta");m.name="apple-mobile-web-app-title";m.content=p.ad;D.head.appendChild(m);
+ if(OZ.app){try{localStorage.setItem("okd:k",OZ.k)}catch(e){}calistir(p,v.s);return}
+ var o=ekran(p.kapi);o.querySelector("button").onclick=function(){calistir(p,v.s)}}
+addEventListener("hashchange",function(){if(!window.OZ_SURUM)location.reload()});
+if(!OZ.k){bos();return}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+basla()})()</script></body></html>
