@@ -13,6 +13,7 @@ if(!OZ.k)return;document.documentElement.className="y";
 if(OZ.app)try{var z=localStorage.getItem("okd:z");if(/^#[0-9a-fA-F]{6}$/.test(z||"")){document.documentElement.className="";document.documentElement.style.backgroundColor=z;OZ.b=document.createElement("style");OZ.b.textContent="html body{background:transparent}";document.head.appendChild(OZ.b);document.querySelector("meta[name=theme-color]").setAttribute("content",z)}}catch(e){}})()</script>
 </head><body><div id="root"></div>
 <script>(function(){
+if(OZ.app&&OZ.k){var u=document.createElement("div");u.id="oz-s";u.setAttribute("aria-hidden","true");u.style.cssText="position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none;background-color:"+getComputedStyle(document.documentElement).backgroundColor;document.body.appendChild(u)}
 var D=document,AD="okd-1";
 function ekran(h){var o=D.getElementById("o")||D.body.appendChild(D.createElement("div"));o.id="o";o.innerHTML="<div>"+h+"</div>";return o}
 function kapat(){var o=D.getElementById("o");if(o)o.remove()}
