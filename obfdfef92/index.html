@@ -17,26 +17,57 @@ if(OZ.app)try{var d=document.documentElement.style;if(localStorage.getItem("hh:k
 </head><body><div id="root"></div>
 <script>
 // iPhone, simgeden açılan sayfayı saat şeridi kadar (47 px) kısa açabiliyor; belge ekran boyuna uzatılınca tam ekranı veriyor (WebKit 301108, 301994).
-// Hangi yolun tuttuğu telefona göre değişebildiği için yollar açılışta sırayla denenir, tutan kalır; hiçbiri tutmazsa sayfa eski haline döner.
-// Sayfa kısa değilse hiçbir şey yapmaz. Hiçbir kaydı okumaz, yazmaz. Tutan yolun sırası OZ.boy.n.
+// Klavye kapanınca, uygulamaya geri dönünce sayfayı YENİDEN kısaltabiliyor (31.12.2026'da görüldü). Bu yüzden denetim açılışta bitmez, hep sürer:
+// sayfa kısalınca kural yenilenir, tutmazsa öbür yollar sırayla denenir. Sayfa kısa değilse ya da klavye açıksa hiçbir şey yapmaz. Hiçbir kaydı okumaz, yazmaz.
+// Hiçbir yol tutmazsa alttaki şerit, sayfanın en altında o an görünen rengi alır (renk() aşağıda).
 (function(){
 if(navigator.standalone!==true)return;
-var D=document,st=D.createElement("style"),H=screen.height,p=D.createElement("div"),B=OZ.boy={n:0,ilk:innerHeight,bitti:0},t0=0;
+var D=document,H=Math.max(screen.height,screen.width),st=D.head.appendChild(D.createElement("style")),sr=D.head.appendChild(D.createElement("style")),p=D.createElement("div"),
+ B=OZ.boy={n:0,ilk:innerHeight,kez:0},t0=0,kd=0,sev=0,ara=0,sabit=-1,sonC="",z=0,bitis=0,dok=0,izi=[];
 p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none";D.body.appendChild(p);
-function kisa(){var u=p.offsetHeight;return u>0&&innerHeight>innerWidth&&Math.abs(H-innerHeight-u)<4}
+function dik(){return innerHeight>innerWidth}
+function kisa(){if(innerHeight>H-4||!dik())return false;var u=p.offsetHeight;return u>0&&Math.abs(H-innerHeight-u)<4}
+function klavye(){var v=window.visualViewport;return!!v&&innerHeight-v.height>100}
+function yazi(){var e=D.activeElement;return!!e&&(e.isContentEditable||e.tagName==="TEXTAREA"||e.tagName==="INPUT"&&!/^(checkbox|radio|range|button|submit|color|file)$/.test(e.type))}
+function yaz(t){t=t?"@media (orientation:portrait){"+t+"}":"";if(st.textContent!==t)st.textContent=t}
 function boy(h,ek){return"html,body{height:"+h+"px!important;min-height:"+h+"px!important;"+(ek||"")+"}"}
-var V="overflow:visible!important",yol=[
- function(){return"html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))!important}"},
- function(){return boy(H)},
- function(){return boy(H,V)},
- function(){setTimeout(function(){if(B.n===4){scrollTo(0,1);scrollTo(0,0)}},150);return boy(H+1,V)},
- function(){return"html,body{position:fixed!important;inset:0!important;width:100%!important;height:"+H+"px!important;overflow:hidden!important}"},
- function(){var m=D.querySelector("meta[name=viewport]"),c=m.content;m.content=c.replace("viewport-fit=cover","viewport-fit=auto");setTimeout(function(){m.content=c},120);return boy(H,V)}];
-function dene(){if(B.n>=yol.length){B.n=-1;B.bitti=1;st.textContent="";scrollTo(0,0);return}t0=Date.now();st.textContent="@media (orientation:portrait){"+yol[B.n++]()+"}";D.head.appendChild(st)}
-function bak(){if(B.bitti||D.hidden){t0+=100;return}
- if(!kisa()){if(B.n&&innerHeight>innerWidth&&innerHeight>B.ilk){B.bitti=1;B.sure=Date.now()-B.bas;scrollTo(0,0)}return}
- if(!B.n){B.bas=Date.now();dene()}else if(Date.now()-t0>1300)dene()}
-bak();var z=setInterval(function(){bak();if(B.bitti)clearInterval(z)},100);setTimeout(function(){if(!B.n)clearInterval(z)},15000);
+var T="html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))!important}",V="overflow:visible!important",yol=[
+ // 0: asıl kural (30.12'de gerçek iPhone'da tuttu); kısalma sonradan olduysa kaldırılıp yeniden konur ki iPhone boyu yeniden hesaplasın
+ function(){yaz("");void D.documentElement.offsetHeight;yaz(T)},
+ function(){yaz(boy(H+1,V));setTimeout(function(){if(B.n===2){scrollTo(0,1);scrollTo(0,0)}},120)},
+ function(){yaz(boy(H))},
+ function(){yaz("html,body{position:fixed!important;inset:0!important;width:100%!important;height:"+H+"px!important;overflow:hidden!important}")},
+ function(){var m=D.querySelector("meta[name=viewport]"),c=m.content;if(c.indexOf("viewport-fit=cover")<0)return;m.content=c.replace("viewport-fit=cover","viewport-fit=auto");setTimeout(function(){m.content=c},120);yaz(boy(H,V))}];
+yaz(T);
+function bak(){
+ if(D.hidden)return;var n=Date.now();
+ if(!kisa()){kd=0;if(sr.textContent){sr.textContent="";sonC=""}
+  if(B.n){ // düzeldi: öbür yollardan biri tuttuysa asıl kurala dön, o durumda yeniden kısalırsa tutan yolu bırak
+   B.tutan=B.n;B.kez++;B.n=0;sev=0;izi=izi.filter(function(x){return n-x<30000});izi.push(n);ara=izi.length>4?n+30000:0;scrollTo(0,0);if(B.tutan>1&&sabit!==B.tutan-1){sabit=B.tutan-1;setTimeout(function(){if(!B.n&&!kisa())yaz(T)},300)}else if(B.tutan===2)setTimeout(function(){if(!B.n&&!kisa())yaz(boy(H,V))},300)}
+  return}
+ renk();
+ if(klavye()||dok&&!B.n){kd=0;return}
+ if(!kd)kd=n;
+ if(!B.n){if(n<ara||n-kd<(yazi()?900:120))return;B.n=1;t0=n;yol[0]();return}
+ if(n-t0<(B.n===1?900:1100))return;
+ if(B.n===1&&sabit>0&&B.son!==kd){B.son=kd;B.n=sabit+1;t0=n;yol[sabit]();return}
+ if(B.n>=yol.length){B.n=0;yaz(T);scrollTo(0,0);sev++;ara=n+Math.min(60000,4000*Math.pow(2,sev));return}
+ t0=n;yol[B.n++]()}
+// kısa kalan sayfanın altını iPhone, sayfanın zemin rengiyle boyar (tek renk); en altta görünen renklerden en çok yer tutanı verilir
+function coz(c){var x=/^rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?\)$/.exec(c||"");return x?[+x[1],+x[2],+x[3],x[4]===undefined?1:+x[4]]:null}
+function nokta(x){var l=D.elementsFromPoint(x,innerHeight-2),r=[0,0,0],k=1;
+ for(var i=0;i<l.length&&k>.02;i++){if(l[i]===D.documentElement||l[i]===D.body)break;var s=getComputedStyle(l[i]),c=coz(s.backgroundColor);if(!c)continue;var a=c[3]*(+s.opacity)*k;if(!a)continue;for(var j=0;j<3;j++)r[j]+=c[j]*a;k-=a}
+ return k>.02?null:"rgb("+r.map(function(v){return Math.round(v/(1-k))}).join(",")+")"}
+function renk(){if(!window.HH_SURUM||D.body.style.background==="transparent"||!D.elementsFromPoint)return;var s={},b=null;
+ for(var i=0;i<9;i++){var c=nokta(innerWidth*(i+.5)/9);if(!c)return;s[c]=(s[c]||0)+1;if(!b||s[c]>s[b])b=c}
+ if(b!==sonC){sonC=b;sr.textContent="html,html body{background-color:"+b+"!important}"}}
+function izle(){bitis=Date.now()+4000;bak();if(!z)z=setInterval(function(){bak();if(Date.now()>bitis&&!B.n){clearInterval(z);z=0}},100)}
+function don(){sev=0;if(izi.length<5)ara=0;izle()}
+["pageshow","focus","orientationchange"].forEach(function(o){addEventListener(o,don)});addEventListener("resize",izle);D.addEventListener("visibilitychange",don);
+if(window.visualViewport)visualViewport.addEventListener("resize",izle);
+["touchstart","touchend","touchcancel"].forEach(function(o){addEventListener(o,function(e){dok=e.touches?e.touches.length:0;izle()},{capture:true,passive:true})});["focusout","click"].forEach(function(o){addEventListener(o,izle,true)});
+setInterval(function(){if(!z)bak();if(B.n)izle()},1000);
+izle();
 })()</script>
 <script>(function(){
 if(OZ.app&&OZ.k){var u=document.createElement("div");u.id="oz-s";u.setAttribute("aria-hidden","true");u.style.cssText="position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none;background-color:"+getComputedStyle(document.documentElement).backgroundColor;document.body.appendChild(u)}
